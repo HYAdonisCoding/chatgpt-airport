@@ -1566,35 +1566,42 @@
   </script>
 
   <!-- ================================================================
-       Holiday layer: Christmas/New Year snow + Spring Festival greetings
-       Preview: add ?festival=2026-12-25 or ?festival=2027-02-07 to the URL
+       Holiday layer: Christmas/New Year snow + Spring Festival fireworks
+       Preview: ?festival=2026-12-25 (snow) / ?festival=2027-02-06 (CNY day 1)
+       CNY effects run from lunar day 1 through day 15 (?festival=2027-02-20)
        ================================================================ -->
   <script>
   (function initHolidayLayer() {
-    var parts = null;
-    try { parts = new URLSearchParams(location.search).get('festival'); } catch (e) {}
-    var match = parts && parts.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    var override = null;
+    try { override = new URLSearchParams(location.search).get('festival'); } catch (e) {}
+    var match = override && override.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     var now = match ? new Date(+match[1], +match[2] - 1, +match[3], 12) : new Date();
-    var year = now.getFullYear(), month = now.getMonth() + 1;
+    var month = now.getMonth() + 1;
 
-    // Lunar New Year dates (eve through +5 days); extend this table as needed.
+    // Lunar New Year, day 1 (extend as needed); effects run through day 15.
     var cnyDates = {
-      2025:'2025-01-28', 2026:'2026-02-17', 2027:'2027-02-06', 2028:'2028-01-26',
+      2025:'2025-01-29', 2026:'2026-02-17', 2027:'2027-02-06', 2028:'2028-01-26',
       2029:'2029-02-13', 2030:'2030-02-03', 2031:'2031-01-23', 2032:'2032-02-11'
     };
-    function inCnyWindow(y) {
-      var s = cnyDates[y];
-      if (!s) return false;
-      var p = s.split('-');
-      var start = new Date(+p[0], +p[1] - 1, +p[2] - 1, 0);
-      var end = new Date(start.getTime() + 6 * 86400000);
-      return now >= start && now <= end;
-    }
+    var cnyYear = 0, isCny = false;
+    Object.keys(cnyDates).forEach(function(y) {
+      var p = cnyDates[y].split('-');
+      var start = new Date(+p[0], +p[1] - 1, +p[2], 0);
+      var end = new Date(start.getTime() + 15 * 86400000);
+      if (now >= start && now < end) { isCny = true; cnyYear = +y; }
+    });
     var isXmasNY = (month === 12 && now.getDate() >= 20) || (month === 1 && now.getDate() <= 5);
-    var isCny = inCnyWindow(year) || inCnyWindow(year - 1);
     if (!isXmasNY && !isCny) return;
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var palette;
+    function setPalette() {
+      palette = light
+        ? ['#b91c1c','#dc2626','#ea580c','#d97706','#be123c']
+        : ['#fff7d6','#fde68a','#fbbf24','#f87171','#fda4af'];
+    }
+    setPalette();
     var css = document.createElement('style');
     css.textContent =
       '.holiday-layer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}' +
@@ -1605,12 +1612,12 @@
       'box-shadow:var(--shadow-card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.holiday-layer.is-cny .holiday-banner{border-color:rgba(239,68,68,.4);background:rgba(127,29,29,.42);color:#fde68a}' +
       '[data-theme="light"] .holiday-layer.is-cny .holiday-banner{background:rgba(255,241,242,.94);color:#b91c1c}' +
-      '.holiday-snowflake{position:absolute;top:-12vh;color:rgba(255,255,255,.8);font-size:14px;' +
-      'text-shadow:0 0 8px rgba(255,255,255,.4);animation:holidayFall linear infinite;will-change:transform}' +
-      '[data-theme="light"] .holiday-snowflake{color:rgba(2,132,199,.5);text-shadow:none}' +
+      '.holiday-snowflake{position:absolute;top:-12vh;color:#fff;' +
+      'text-shadow:0 0 5px rgba(255,255,255,.95),0 0 13px rgba(255,255,255,.65);' +
+      'animation:holidayFall linear infinite;will-change:transform}' +
+      '[data-theme="light"] .holiday-snowflake{color:#fff;text-shadow:0 0 3px rgba(96,145,200,.9),0 1px 3px rgba(30,64,120,.45)}' +
       '@keyframes holidayFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(40px,112vh,0) rotate(320deg)}}' +
-      '.holiday-fw{position:absolute;font-size:34px;animation:holidayPop 1.7s ease-out forwards;will-change:transform,opacity}' +
-      '@keyframes holidayPop{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.15);opacity:1}100%{transform:scale(1.6) translateY(-24px);opacity:0}}';
+      '.holiday-fw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}';
     document.head.appendChild(css);
 
     var layer = document.createElement('div');
@@ -1621,47 +1628,121 @@
     function updateBanner() {
       var en = document.documentElement.getAttribute('data-lang') === 'en';
       banner.textContent = isCny
-        ? (en ? '🧧 Happy Lunar New Year ' + year + '!' : '🧧 恭祝大家 ' + year + ' 新春顺遂，阖家安康！')
+        ? (en ? '🧧 Happy Lunar New Year ' + cnyYear + '!' : '🧧 恭祝大家 ' + cnyYear + ' 新春顺遂，阖家安康！')
         : (en ? '🎄 Merry Christmas & Happy New Year!' : '🎄 圣诞快乐 · 元旦安康！');
     }
     updateBanner();
     layer.appendChild(banner);
 
     if (!reduce && isXmasNY) {
-      var flakes = window.innerWidth < 768 ? 6 : 12;
+      var flakes = window.innerWidth < 768 ? 8 : 16;
       for (var i = 0; i < flakes; i++) {
         var f = document.createElement('span');
         f.className = 'holiday-snowflake';
-        f.textContent = '❄';
+        f.textContent = Math.random() < 0.7 ? '❄' : '•';
         f.style.left = Math.random() * 100 + '%';
-        f.style.fontSize = (10 + Math.random() * 12) + 'px';
-        f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
-        f.style.animationDuration = (11 + Math.random() * 14) + 's';
+        f.style.fontSize = (12 + Math.random() * 12) + 'px';
+        f.style.opacity = (0.7 + Math.random() * 0.3).toFixed(2);
+        f.style.animationDuration = (10 + Math.random() * 13) + 's';
         f.style.animationDelay = (-Math.random() * 18) + 's';
         layer.appendChild(f);
       }
     }
+
     document.body.appendChild(layer);
 
-    if (isCny && !reduce) {
-      function burst() {
-        for (var j = 0; j < 3; j++) {
-          var fw = document.createElement('span');
-          fw.className = 'holiday-fw';
-          fw.textContent = j % 2 ? '🎆' : '✨';
-          fw.style.left = (8 + Math.random() * 84) + '%';
-          fw.style.top = (12 + Math.random() * 48) + '%';
-          fw.style.fontSize = (24 + Math.random() * 24) + 'px';
-          fw.style.animationDelay = (j * 0.18) + 's';
-          layer.appendChild(fw);
-          setTimeout(function(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }, 2400, fw);
+    if (!reduce && isCny) {
+      var canvas = document.createElement('canvas');
+      canvas.className = 'holiday-fw-canvas';
+      layer.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      if (ctx) {
+        var sparks = [], rockets = [], raf = 0, hadContent = false;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        function resize() {
+          var w = window.innerWidth, h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
+        function burst(x, y) {
+          if (sparks.length > 420) return;
+          var count = window.innerWidth < 768 ? 38 : 64;
+          var color = palette[Math.floor(Math.random() * palette.length)];
+          var alt = palette[Math.floor(Math.random() * palette.length)];
+          for (var i = 0; i < count; i++) {
+            var a = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+            var speed = 2.0 + Math.random() * 4.0;
+            sparks.push({ x:x, y:y, px:x, py:y, vx:Math.cos(a) * speed, vy:Math.sin(a) * speed,
+              life:1, decay:0.009 + Math.random() * 0.010, size:1 + Math.random() * 1.8,
+              color: Math.random() < 0.22 ? alt : (Math.random() < 0.18 ? (light ? '#f59e0b' : '#ffffff') : color) });
+          }
+        }
+        function launch() {
+          if (rockets.length >= 3 || document.hidden) return;
+          var x = window.innerWidth * (0.12 + Math.random() * 0.76);
+          rockets.push({ x:x, y:window.innerHeight + 8, px:x, py:window.innerHeight + 8,
+            tx:x + (Math.random() - 0.5) * 70,
+            ty:window.innerHeight * (0.14 + Math.random() * 0.34),
+            vy:-(9 + Math.random() * 3) });
+        }
+        function frame() {
+          var w = window.innerWidth, h = window.innerHeight;
+          var active = sparks.length > 0 || rockets.length > 0;
+          if (active || hadContent) { ctx.clearRect(0, 0, w, h); hadContent = active; }
+          ctx.lineCap = 'round';
+          for (var i = rockets.length - 1; i >= 0; i--) {
+            var r = rockets[i];
+            r.px = r.x; r.py = r.y;
+            r.x += (r.tx - r.x) * 0.055;
+            r.y += r.vy; r.vy += 0.13;
+            ctx.globalAlpha = 0.95;
+            ctx.strokeStyle = light ? '#dc2626' : '#ffd166';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(r.px, r.py); ctx.lineTo(r.x, r.y); ctx.stroke();
+            if (r.y <= r.ty || r.vy > -1.2) { burst(r.x, r.y); rockets.splice(i, 1); }
+          }
+          for (var j = sparks.length - 1; j >= 0; j--) {
+            var p = sparks[j];
+            p.px = p.x; p.py = p.y;
+            p.x += p.vx; p.y += p.vy;
+            p.vx *= 0.986; p.vy = p.vy * 0.986 + 0.05;
+            p.life -= p.decay;
+            if (p.life <= 0) { sparks.splice(j, 1); continue; }
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.size;
+            ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          raf = requestAnimationFrame(frame);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        launch();
+        setTimeout(launch, 320);
+        setInterval(function() {
+          launch();
+          if (Math.random() < 0.55) setTimeout(launch, 220);
+          if (Math.random() < 0.18) setTimeout(launch, 480);
+        }, 1800);
+        frame();
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+          else if (!raf) frame();
+        });
       }
-      setTimeout(burst, 700);
-      setInterval(burst, 4200);
     }
+
     if (window.MutationObserver) {
-      new MutationObserver(updateBanner).observe(document.documentElement, { attributes:true, attributeFilter:['data-lang'] });
+      new MutationObserver(function() {
+        updateBanner();
+        light = document.documentElement.getAttribute('data-theme') === 'light';
+        setPalette();
+      }).observe(document.documentElement, { attributes:true, attributeFilter:['data-lang','data-theme'] });
     }
   })();
   </script>
