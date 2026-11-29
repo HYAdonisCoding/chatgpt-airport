@@ -1,8 +1,8 @@
 
 {
-  "version": "1.0.0",
-  "last_update": "2025-07-28",
-  "description": "机场列表，包含机场名称、评分、描述、标签、协议、价格、流量、套餐、年付折扣、优惠码等信息。",
+  "version": "1.2.0",
+  "last_update": "2026-11-28",
+  "description": "机场列表，包含机场名称、评分、描述、标签、协议、价格、流量、套餐、年付折扣、优惠码等信息；budget=true 为低价直连，主页开关默认隐藏。",
   "airports": [
   {
     "name": "蓝帆云机场",
@@ -87,6 +87,44 @@
     "discount_expire": true,
     "url": "https://inv02.fatcatcloud.cc/register?aff=wzxvsdIy"
     
+  },
+  {
+    "name": "良心云",
+    "star": "★★★☆☆",
+    "description": "2025 年 3 月开业，纯直连线路，落地 AWS、甲骨文等云厂商。约 28 个节点覆盖港、日、新、韩、澳、美等地，价格极低，适合大流量下载与备用。Netflix、Disney+ 可用，ChatGPT 可能跳验证。资料更新 2026-11-16。",
+    "tags": "纯直连 / 云厂商落地，VLESS Reality + Hysteria2，低价大流量",
+    "protocols": ["VLESS Reality", "Hysteria 2"],
+    "price": "￥2/月起",
+    "traffic": "100G/月起",
+    "meal": ["入门：￥2/月，100GB", "标准：￥4/月，500GB", "高阶：￥6/月，1000GB", "流量范围 100GB – 10000GB / 月，另有一次性流量包"],
+    "nodes": "约 28 个节点，港、日、新、韩、澳、美等",
+    "devices": "按档位 8 – 50 台",
+    "streaming": "Netflix、Disney+ 可用；ChatGPT 可能跳验证",
+    "opened": "2025 年 3 月",
+    "annual_discount": "-",
+    "discount": "价格极低，￥6 即有 1000GB；直连线路晚高峰会波动，建议月付试用",
+    "url": "https://xn--9kqz23b19z.com/#/register?code=psndcRl4",
+    "parallel": true,
+    "budget": true
+  },
+  {
+    "name": "一分机场",
+    "star": "★★★☆☆",
+    "description": "2023 年开业，纯直连线路，亚马逊、甲骨文等云厂商落地。20 – 30 个节点覆盖港、台、日、美、新等地，不限设备（禁止分享），支持 Netflix、OpenAI。价格属于行业最低一档，曾因被攻击出现节点大面积不可用。",
+    "tags": "纯直连 / 低价大流量，多为 1 倍率节点，有自有客户端",
+    "protocols": ["VLESS", "Hysteria 2"],
+    "price": "￥2/月起",
+    "traffic": "100G/月起",
+    "meal": ["入门：￥2/月，100GB", "标准：￥6/月，1000GB", "高阶：￥18/月，5000GB", "不限时流量包：￥11.88 / 100GB 等"],
+    "nodes": "20 – 30 个节点，港、台、日、美、新等",
+    "devices": "不限设备（禁止分享，每日用量上限为套餐的 20%）",
+    "streaming": "Netflix、OpenAI",
+    "opened": "2023 年",
+    "annual_discount": "-",
+    "discount": "最低 ￥2 / 100GB；每日最多用套餐流量的 20%，直连晚高峰波动较大",
+    "url": "https://xn--4gqx1hgtfdmt.com/#/register?code=0OZ2mJY5",
+    "parallel": true,
+    "budget": true
   }
 ]
 }

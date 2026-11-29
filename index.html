@@ -7,6 +7,7 @@
   <meta name="description" content="从线路质量、性价比与长期稳定性三个维度，实测筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="icon" sizes="any" href="favicon.png">
+  <script src="site-config.js"></script>
   <style>
     /* ================================================================
        CORE STRUCTURAL VARIABLES (shared across all seasons)
@@ -402,7 +403,7 @@
       border: 1px solid var(--border-card);
       border-radius: var(--radius-sm); background: transparent;
       color: var(--text-secondary); cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.85rem; text-decoration: none;
       display: flex; align-items: center; justify-content: center;
       transition: all var(--transition-fast); flex-shrink: 0;
       font-weight: 600;
@@ -466,6 +467,20 @@
     .hero-stat-label {
       font-size: 0.75rem; color: var(--text-tertiary); margin-top: 4px;
       font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .hero-guide-wrap { margin-top: 32px; }
+    .hero-guide {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border: 1px solid var(--badge-hero-border);
+      border-radius: 50px; background: var(--badge-hero-bg);
+      color: var(--accent-light); font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      animation: fadeInUp 0.6s ease 0.4s both;
+      transition: all var(--transition-fast);
+    }
+    .hero-guide:hover {
+      transform: translateY(-2px); border-color: var(--accent);
+      background: var(--chip-active-bg); color: var(--accent);
     }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -925,6 +940,7 @@
         <span data-i18n="navLogo">机场推荐</span>
       </a>
       <div class="nav-actions">
+        <a class="nav-btn nav-btn-guide" href="tutorial.html" target="_blank" rel="noopener" aria-label="教程" title="教程 · 新手必看">📖</a>
         <button class="nav-btn nav-btn-season" id="season-toggle" aria-label="切换季节主题" title="四季主题"></button>
         <button class="nav-btn" id="theme-toggle" aria-label="切换亮色/暗色模式" title="切换亮色/暗色模式">🌙</button>
         <button class="nav-btn nav-btn-lang" id="lang-toggle" aria-label="Switch language" title="中/EN">EN</button>
@@ -952,6 +968,9 @@
         <div class="hero-stat"><div class="hero-stat-value" id="stat-count">-</div><div class="hero-stat-label" data-i18n="statLabel1">精选服务商</div></div>
         <div class="hero-stat"><div class="hero-stat-value" id="stat-lowest">-</div><div class="hero-stat-label" data-i18n="statLabel2">最低月费</div></div>
         <div class="hero-stat"><div class="hero-stat-value" id="stat-protocols">-</div><div class="hero-stat-label" data-i18n="statLabel3">支持协议</div></div>
+      </div>
+      <div class="hero-guide-wrap" style="position:relative;z-index:1;">
+        <a class="hero-guide" href="tutorial.html" target="_blank" rel="noopener">📖 <span data-i18n="heroGuide">教程 · 新手必看</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -1024,9 +1043,12 @@
       zh: {
         navLogo: '机场推荐', heroBadge: '持续更新 · 真实实测',
         heroTitle1: '精选', heroTitle2: '优质机场', heroTitle3: '服务',
-        heroSubtitle: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度，实测筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。',
+        heroSubtitle: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度筛选主流机场，兼顾稳定专线与低价直连，为开发者与重度用户提供可靠参考。',
+        heroSubtitleStd: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度，实测筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。',
         statLabel1: '精选服务商', statLabel2: '最低月费', statLabel3: '支持协议',
-        notice: '🎯 以下名单重点收录<strong>专线 / 中转</strong>节点，稳定支持 <strong>ChatGPT、Gemini、Claude、Midjourney</strong> 等主流 AI 工具，并兼顾 Google 服务与 Netflix 等流媒体的高速访问。',
+        heroGuide: '教程 · 新手必看',
+        notice: '🎯 名单同时收录<strong>专线 / 中转</strong>与<strong>低价直连</strong>两类：前者稳定支持 <strong>ChatGPT、Gemini、Claude</strong> 等主流 AI 工具；后者价格极低、晚高峰波动较大，适合大流量与备用。套餐与规则以机场官网为准。',
+        noticeStd: '🎯 以下名单重点收录<strong>专线 / 中转</strong>节点，稳定支持 <strong>ChatGPT、Gemini、Claude、Midjourney</strong> 等主流 AI 工具，并兼顾 Google 服务与 Netflix 等流媒体的高速访问。',
         sectionLabelServices: 'Service Directory', sectionTitleServices: '服务商一览',
         sectionLabelCompare: 'Quick Compare', sectionTitleCompare: '快速对比',
         sectionLabelFAQ: 'FAQ', sectionTitleFAQ: '常见问题',
@@ -1050,19 +1072,25 @@
         faqQ4: '这些机场支持哪些设备？能同时用吗？',
         faqA4: '<p>主流机场均支持全平台：<strong>iOS、Android、Windows、macOS、Linux、路由器（OpenWrt/Merlin）</strong>。</p><p>关于同时在线设备数：</p><ul><li>大多数机场允许 <strong>1-5 个 IP 同时在线</strong>，超出可能被临时限制。</li><li>如果是家庭/团队共享，建议确认套餐的 IP 限制数。</li><li>一般手机+电脑两台设备完全没问题。</li></ul>',
         faqQ5: '网速怎么样？能看 4K 视频吗？',
-        faqA5: '<p>取决于节点类型和你的本地网络：</p><ul><li><strong>中转/专线节点</strong>：晚高峰也能保持 50-200 Mbps，流畅 4K。</li><li><strong>直连节点</strong>：速度波动大，晚高峰可能卡顿。</li><li>本站推荐的机场均以中转/专线为主，日常使用体验有保障。</li></ul><p>实际速度受本地宽带、路由、时段等多因素影响，建议购买前先测试。</p>',
+        faqA5: '<p>取决于节点类型和你的本地网络：</p><ul><li><strong>中转/专线节点</strong>：晚高峰也能保持 50-200 Mbps，流畅 4K。</li><li><strong>直连节点</strong>（如良心云、一分机场）：价格极低，但晚高峰波动大，可能卡顿。</li></ul><p>实际速度受本地宽带、路由、时段等多因素影响。建议先买最短周期，在晚上 8:30 – 10:30 用自己的宽带实测几天。</p>',
+        faqA5Std: '<p>取决于节点类型和你的本地网络：</p><ul><li><strong>中转/专线节点</strong>：晚高峰也能保持 50-200 Mbps，流畅 4K。</li><li><strong>直连节点</strong>：速度波动大，晚高峰可能卡顿。</li><li>本站推荐的机场均以中转/专线为主，日常使用体验有保障。</li></ul><p>实际速度受本地宽带、路由、时段等多因素影响，建议购买前先测试。</p>',
         recommendIcon1: '🎓', recommendTitle1: '入门首选 / AI 专用',
         recommendDesc1: '推荐 <strong>Bigme 大米加速</strong>，年付 ￥62，月均约 ¥5.2，成本控制极佳。45G 流量策略偏防守，足以从容应对日常 AI 交互与资料查阅，是高性价比的主力或完美备用方案。',
         recommendIcon2: '🏢', recommendTitle2: '跨境办公 / 极致稳定',
         recommendDesc2: '推荐 <strong>Forest 机场</strong>，金融级跨境专线，起步即送 200G 充裕流量。特殊时期或晚高峰表现坚挺，适合对连接可靠性有刚性需求的进阶用户。',
-        footerText: '© 2026 Eason 版权所有 · ✈ 机场推荐', footerUpdate: '更新于 2026-09-01'
+        recommendIcon3: '💸', recommendTitle3: '低价备用 / 大流量',
+        recommendDesc3: '推荐 <strong>良心云</strong>与<strong>一分机场</strong>，两家入门均为 ￥2/月起，直连线路、走 AWS 与甲骨文等云厂商落地。适合下载量大、预算极低或需要备线的用户；晚高峰波动明显，建议月付试几天再决定。',
+        footerText: '© 2026 Eason 版权所有 · ✈ 机场推荐', footerUpdate: '更新于 2026-11-28'
       },
       en: {
         navLogo: 'Proxy Picks', heroBadge: 'Curated & Tested',
         heroTitle1: 'Curated ', heroTitle2: 'Premium Airport ', heroTitle3: 'Services',
-        heroSubtitle: 'Hand-picked providers evaluated on <strong>line quality, value, and long-term reliability</strong>. Focused on relay/dedicated nodes for developers and power users.',
+        heroSubtitle: 'Hand-picked providers evaluated on <strong>line quality, value, and long-term reliability</strong>. Covering both dedicated relays and budget direct-connect nodes for developers and power users.',
+        heroSubtitleStd: 'Hand-picked providers evaluated on <strong>line quality, value, and long-term reliability</strong>. Focused on relay/dedicated nodes for developers and power users.',
         statLabel1: 'Providers', statLabel2: 'Lowest /mo', statLabel3: 'Protocols',
-        notice: '🎯 This list features <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Claude, Midjourney</strong>, plus high-speed access to Google services and Netflix.',
+        heroGuide: 'Guide · Start Here',
+        notice: '🎯 This list covers both <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Claude</strong>, and <strong>budget direct-connect</strong> options for heavy traffic and backup. Direct lines may fluctuate at peak hours. Check each provider\'s site for current plans.',
+        noticeStd: '🎯 This list features <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Claude, Midjourney</strong>, plus high-speed access to Google services and Netflix.',
         sectionLabelServices: 'Service Directory', sectionTitleServices: 'All Providers',
         sectionLabelCompare: 'Quick Compare', sectionTitleCompare: 'Comparison',
         sectionLabelFAQ: 'FAQ', sectionTitleFAQ: 'Frequently Asked',
@@ -1086,18 +1114,39 @@
         faqQ4: 'What devices are supported? Can I use them simultaneously?',
         faqA4: '<p>All major platforms: <strong>iOS, Android, Windows, macOS, Linux, routers (OpenWrt/Merlin)</strong>.</p><p>Concurrent devices:</p><ul><li>Most providers allow <strong>1-5 simultaneous IPs</strong>; exceeding may trigger temporary restrictions.</li><li>For family/team sharing, check the plan\'s IP limit.</li><li>Phone + laptop (2 devices) is never an issue.</li></ul>',
         faqQ5: 'How fast is it? Can I stream 4K?',
-        faqA5: '<p>Depends on node type and your local network:</p><ul><li><strong>Relay/dedicated nodes</strong>: 50-200 Mbps even during peak hours — smooth 4K.</li><li><strong>Direct nodes</strong>: speeds fluctuate; may stutter during peak hours.</li><li>Providers listed here are relay/dedicated-first; daily experience is reliable.</li></ul><p>Actual speed depends on your ISP, routing, and time of day. Test before committing.</p>',
+        faqA5: '<p>Depends on node type and your local network:</p><ul><li><strong>Relay/dedicated nodes</strong>: 50-200 Mbps even during peak hours — smooth 4K.</li><li><strong>Direct nodes</strong> (e.g. Liangxin Cloud, YFJC): very cheap but speeds fluctuate; may stutter during peak hours.</li></ul><p>Start with the shortest plan and test during 8:30–10:30 PM on your own connection for a few days before committing.</p>',
+        faqA5Std: '<p>Depends on node type and your local network:</p><ul><li><strong>Relay/dedicated nodes</strong>: 50-200 Mbps even during peak hours — smooth 4K.</li><li><strong>Direct nodes</strong>: speeds fluctuate; may stutter during peak hours.</li><li>Providers listed here are relay/dedicated-first; daily experience is reliable.</li></ul><p>Actual speed depends on your ISP, routing, and time of day. Test before committing.</p>',
         recommendIcon1: '🎓', recommendTitle1: 'Best Value / AI Focus',
         recommendDesc1: 'We recommend <strong>Bigme</strong> — ¥62/year (~¥5.2/month) for unbeatable cost control. Its conservative 45 GB policy is more than enough for daily AI interaction and research. Ideal as a primary budget option or a perfect backup.',
         recommendIcon2: '🏢', recommendTitle2: 'Business / Max Stability',
         recommendDesc2: 'We recommend <strong>Forest</strong> — financial-grade cross-border dedicated lines with a generous 200 GB starting quota. Holds firm during peak hours and special periods. Suited for advanced users with hard reliability requirements.',
-        footerText: '© 2026 Eason · ✈ Proxy Picks', footerUpdate: 'Updated 2026-09-01'
+        recommendIcon3: '💸', recommendTitle3: 'Budget / Backup',
+        recommendDesc3: '<strong>Liangxin Cloud</strong> and <strong>YFJC</strong> both start at ¥2/month with direct-connect lines landing on AWS/Oracle clouds. Great for heavy downloads, tight budgets, or a backup line. Expect peak-hour fluctuations — try a monthly plan first.',
+        footerText: '© 2026 Eason · ✈ Proxy Picks', footerUpdate: 'Updated 2026-11-28'
       }
     };
 
     var currentLang = 'zh';
-    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || key; }
+    // 全站名单状态由 site-config.js 决定；?budget=on/off 仅供已在管理页登录的本机预览
+    var showBudget = false;
+    try {
+      var budgetParam = new URLSearchParams(location.search).get('budget');
+      var previewTs = parseInt(localStorage.getItem('adminPreviewUnlocked'), 10);
+      var previewUnlocked = previewTs > 0 && (Date.now() - previewTs) < (7 * 24 * 60 * 60 * 1000);
+      if (previewUnlocked && budgetParam === 'on') showBudget = true;
+      else if (previewUnlocked && budgetParam === 'off') showBudget = false;
+      else showBudget = !!(window.SITE_CONFIG && window.SITE_CONFIG.showBudget);
+    } catch (e) {}
+    var STD_KEYS = ['heroSubtitle', 'notice', 'faqA5'];
+    function t(key) {
+      var dict = I18N[currentLang] || {};
+      if (!showBudget && STD_KEYS.indexOf(key) !== -1 && dict[key + 'Std']) return dict[key + 'Std'];
+      return dict[key] || key;
+    }
     function tCount(key, count) { return t(key).replace('{count}', count); }
+    function getBaseData() {
+      return airports.filter(function(d) { return d.hidden !== 1 && (showBudget || !d.budget); });
+    }
 
     function applyI18n() {
       document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -1126,6 +1175,7 @@
 
     // ========== Season System ==========
     var SEASONS = ['spring', 'summer', 'autumn', 'winter'];
+    var SEASON_CYCLE = ['auto', 'spring', 'summer', 'autumn', 'winter'];
     var SEASON_EMOJIS = { spring: '🌸', summer: '🌊', autumn: '🍂', winter: '❄️' };
     var SEASON_NAMES = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
 
@@ -1133,48 +1183,49 @@
       var m = new Date().getMonth() + 1; // 1-12
       if (m >= 3 && m <= 5) return 'spring';
       if (m >= 6 && m <= 8) return 'summer';
-      if (m >= 9 && m <= 11) return 'autumn';
-      return 'winter'; // 12, 1, 2
+      if (m >= 9 && m <= 10) return 'autumn';
+      return 'winter'; // 11, 12, 1, 2 — 立冬起算冬季
     }
 
     (function initSeason() {
       var html = document.documentElement;
       var toggle = document.getElementById('season-toggle');
-      var savedSeason = localStorage.getItem('season');
+      // ?season=reset clears the saved choice and follows the calendar again
+      try {
+        if (new URLSearchParams(location.search).get('season') === 'reset') {
+          localStorage.removeItem('season');
+          localStorage.removeItem('seasonChoice');
+        }
+      } catch (e) {}
+      // migrate away from the old key so stale manual picks cannot override the season
+      try { localStorage.removeItem('season'); } catch (e) {}
 
-      if (savedSeason && SEASONS.indexOf(savedSeason) !== -1) {
-        html.setAttribute('data-season', savedSeason);
-      } else {
-        html.setAttribute('data-season', getSeasonByMonth());
-      }
+      var choice = 'auto';
+      try {
+        var saved = localStorage.getItem('seasonChoice');
+        if (saved === 'auto' || SEASONS.indexOf(saved) !== -1) choice = saved;
+      } catch (e) {}
 
       function updateSeasonIcon() {
         var s = html.getAttribute('data-season');
         toggle.textContent = SEASON_EMOJIS[s] || '🌊';
-        toggle.title = '当前：' + (SEASON_NAMES[s] || '夏') + '季主题 · 点击切换';
+        toggle.title = '当前：' + (SEASON_NAMES[s] || '夏') + '季主题' +
+          (choice === 'auto' ? '（自动）' : '') + ' · 点击循环切换（末档为自动）';
       }
-      updateSeasonIcon();
+      function applyChoice() {
+        html.setAttribute('data-season', choice === 'auto' ? getSeasonByMonth() : choice);
+        updateSeasonIcon();
+      }
+      applyChoice();
 
       toggle.addEventListener('click', function() {
-        var cur = html.getAttribute('data-season');
-        var idx = SEASONS.indexOf(cur);
-        var next = SEASONS[(idx + 1) % 4];
-        html.setAttribute('data-season', next);
-        localStorage.setItem('season', next);
-        updateSeasonIcon();
-        // Re-apply particles color follows accent var via CSS transition
+        choice = SEASON_CYCLE[(SEASON_CYCLE.indexOf(choice) + 1) % SEASON_CYCLE.length];
+        try { localStorage.setItem('seasonChoice', choice); } catch (e) {}
+        applyChoice();
       });
 
-      // Auto-switch on month change (check periodically)
-      setInterval(function() {
-        if (!localStorage.getItem('season')) {
-          var auto = getSeasonByMonth();
-          if (html.getAttribute('data-season') !== auto) {
-            html.setAttribute('data-season', auto);
-            updateSeasonIcon();
-          }
-        }
-      }, 60000); // Check every minute
+      // Keep auto mode in sync when the month changes
+      setInterval(function() { if (choice === 'auto') applyChoice(); }, 60000);
     })();
 
     // ========== Theme Toggle ==========
@@ -1226,12 +1277,14 @@
       { name:"Forest 机场",star:4,description:"金融级别跨境线路，全球多国家使用支持流媒体解锁。支持 Netflix、Disney+、TikTok 和 ChatGPT。",tags:"SS 协议，支持多平台",protocols:["SSR","V2ray"],price_num:29.8,price:"￥29.8/月起",traffic:"200G/月起",annual_discount:"立减￥38.56",discount:"🎁 三年付立减 ￥155.68",discount_expire:false,url:"https://forest-cn.com/register?code=eb6TFA2X",idx:3,hidden:0,parallel:true },
       { name:"阿拉丁机场",star:5,description:"2024 年开业，支持多地区节点和个性化定制。Netflix、Disney+、ChatGPT 支持优良。",tags:"SS 协议，奈飞免登录，中转性价比高",protocols:["Shadowsocks"],price_num:8,price:"￥8/月起",traffic:"50G/月起",annual_discount:"-",discount:"",discount_expire:false,url:"https://www.avatargpt.xyz/register?aff=9D4SamHzdl",idx:4,hidden:1,parallel:true },
       { name:"蓝帆云机场",star:5,description:"2024 年新开机场，BGP中转 + IPLC 专线，节点数量多，覆盖国内常用地区。",tags:"BGP中转 + IPLC 专线节点 SSR / V2ray 机场",protocols:["Hysteria 2","SSR","V2ray"],price_num:12.99,price:"￥12.99/月起",traffic:"50G/月起",annual_discount:"7折",discount:"🎉 年费7折优惠代码：lanfan，新疆省无法使用请勿购买",discount_expire:false,url:"https://lanfanz.cc/auth/register?code=E1I7",idx:5,hidden:0,parallel:true },
-      { name:"FATCAT 肥猫云机场",star:4,description:"2023 年成立，IEPL 专线节点，支持多流媒体和 ChatGPT，年付套餐优惠大。",tags:"Trojan 协议，专线稳定，团队海外",protocols:["Shadowsocks"],price_num:20,price:"￥20/月起",traffic:"120G/月起",annual_discount:"￥96/年",discount:"🔥 年付加强版 ￥96/年 · 每月 60GB · 强烈推荐｜🎁 年付 8 折，三年付 6 折",discount_expire:false,url:"https://inv02.fatcatcloud.cc/register?aff=wzxvsdIy",idx:6,hidden:0,parallel:true }
+      { name:"FATCAT 肥猫云机场",star:4,description:"2023 年成立，IEPL 专线节点，支持多流媒体和 ChatGPT，年付套餐优惠大。",tags:"Trojan 协议，专线稳定，团队海外",protocols:["Shadowsocks"],price_num:20,price:"￥20/月起",traffic:"120G/月起",annual_discount:"￥96/年",discount:"🔥 年付加强版 ￥96/年 · 每月 60GB · 强烈推荐｜🎁 年付 8 折，三年付 6 折",discount_expire:false,url:"https://inv02.fatcatcloud.cc/register?aff=wzxvsdIy",idx:6,hidden:0,parallel:true },
+      { name:"良心云",star:3,description:"2025 年 3 月开业，纯直连线路，落地 AWS、甲骨文等云厂商。约 28 个节点覆盖港、日、新、韩、澳、美等地，￥6 即有 1000GB，适合大流量下载与备用。Netflix、Disney+ 可用；ChatGPT 可能跳验证。",tags:"纯直连 / 云厂商落地，VLESS Reality + Hysteria2，低价大流量",protocols:["VLESS Reality","Hysteria 2"],price_num:2,price:"￥2/月起",traffic:"100G/月起",annual_discount:"-",discount:"￥2/100GB · ￥4/500GB · ￥6/1000GB；另有一次性流量包。直连线路晚高峰会波动，建议月付试用",discount_expire:false,url:"https://xn--9kqz23b19z.com/#/register?code=psndcRl4",idx:7,hidden:0,parallel:true,budget:1 },
+      { name:"一分机场",star:3,description:"2023 年开业，纯直连线路，亚马逊、甲骨文等云厂商落地。20 – 30 个节点覆盖港、台、日、美、新等地，不限设备（禁止分享）。支持 Netflix、OpenAI，价格属于行业最低一档。",tags:"纯直连 / 低价大流量，多为 1 倍率节点，有自有客户端",protocols:["VLESS","Hysteria 2"],price_num:2,price:"￥2/月起",traffic:"100G/月起",annual_discount:"-",discount:"￥2/100GB · ￥6/1000GB · ￥18/5000GB；每日最多用套餐流量的 20%，曾因被攻击出现节点大面积不可用",discount_expire:false,url:"https://xn--4gqx1hgtfdmt.com/#/register?code=0OZ2mJY5",idx:8,hidden:0,parallel:true,budget:1 }
     ];
 
     // ========== Stats ==========
     function animateStats() {
-      var sorted = airports.filter(function(a) { return a.hidden !== 1; });
+      var sorted = filteredData;
       var count = sorted.length;
       var prices = sorted.map(function(a) { return a.price_num || 0; }).filter(function(p) { return p > 0; });
       var lowest = prices.length > 0 ? Math.min.apply(null, prices) : 0;
@@ -1245,8 +1298,11 @@
       prefix = prefix || ''; suffix = suffix || '';
       var el = document.getElementById(id);
       if (!el) return;
+      var token = (el._animToken || 0) + 1;
+      el._animToken = token;
       var startTime = performance.now();
       function update(now) {
+        if (el._animToken !== token) return;
         var elapsed = now - startTime;
         var progress = Math.min(elapsed / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
@@ -1257,13 +1313,17 @@
       requestAnimationFrame(update);
     }
 
-    // ========== Scroll Reveal ==========
-    function initScrollReveal() {
-      var reveals = document.querySelectorAll('.reveal');
-      var observer = new IntersectionObserver(function(entries) {
+    // ========== Scroll Reveal (single shared observer) ==========
+    var revealObserver = null;
+    function observeReveal(el) {
+      if (!('IntersectionObserver' in window)) { el.classList.add('visible'); return; }
+      if (!revealObserver) revealObserver = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
       }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      reveals.forEach(function(el) { observer.observe(el); });
+      revealObserver.observe(el);
+    }
+    function initScrollReveal() {
+      document.querySelectorAll('.reveal').forEach(observeReveal);
     }
 
     // ========== FAQ ==========
@@ -1284,19 +1344,26 @@
     function rebuildRecommend() {
       var container = document.getElementById('recommend-container');
       if (!container) return;
-      container.innerHTML =
+      var html =
         '<div class="recommend-card reveal"><div class="recommend-icon">' + t('recommendIcon1') + '</div>' +
         '<div class="recommend-title"><span>' + t('recommendTitle1') + '</span></div>' +
         '<div class="recommend-desc">' + t('recommendDesc1') + '</div></div>' +
         '<div class="recommend-card reveal"><div class="recommend-icon">' + t('recommendIcon2') + '</div>' +
         '<div class="recommend-title"><span>' + t('recommendTitle2') + '</span></div>' +
         '<div class="recommend-desc">' + t('recommendDesc2') + '</div></div>';
+      if (showBudget) {
+        html += '<div class="recommend-card reveal"><div class="recommend-icon">' + t('recommendIcon3') + '</div>' +
+          '<div class="recommend-title"><span>' + t('recommendTitle3') + '</span></div>' +
+          '<div class="recommend-desc">' + t('recommendDesc3') + '</div></div>';
+      }
+      container.innerHTML = html;
       setTimeout(initScrollReveal, 100);
     }
 
     // ========== Filter & Sort ==========
-    var filteredData = airports.filter(function(d) { return d.hidden !== 1; });
+    var filteredData = getBaseData();
     var currentFilter = 'all', currentSort = 'default';
+    var allChipBound = false;
 
     function getStarNumber(stars) {
       if (typeof stars === 'number') return stars;
@@ -1313,6 +1380,7 @@
     function buildFilterChips() {
       var left = document.querySelector('#filter-bar .filter-left');
       if (!left) return;
+      left.querySelectorAll('.filter-chip:not([data-filter="all"])').forEach(function(c) { c.remove(); });
       var protocols = getUniqueProtocols();
       protocols.forEach(function(proto) {
         var chip = document.createElement('button');
@@ -1329,7 +1397,8 @@
         left.appendChild(chip);
       });
       var allChip = left.querySelector('[data-filter="all"]');
-      if (allChip) {
+      if (allChip && !allChipBound) {
+        allChipBound = true;
         allChip.addEventListener('click', function() {
           currentFilter = 'all';
           document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
@@ -1403,11 +1472,7 @@
         container.insertBefore(card, empty);
       });
 
-      var reveals = container.querySelectorAll('.reveal');
-      var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-      reveals.forEach(function(el) { observer.observe(el); });
+      container.querySelectorAll('.reveal').forEach(observeReveal);
     }
 
     // ========== Table ==========
@@ -1432,6 +1497,9 @@
           '<th>' + t('tableThPrice') + '</th><th>' + t('tableThTraffic') + '</th><th>' + t('tableThDiscount') + '</th>' +
           '<th>' + t('tableThLink') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
     }
+
+    // 全站名单状态由 site-config.js 控制，公开页面不提供切换入口。
+    // ?budget=on / ?budget=off 仅覆盖本次访问，不持久化、不影响其他访客的默认视图。
 
     // ========== Sort Handler ==========
     document.addEventListener('DOMContentLoaded', function() {
@@ -1495,6 +1563,107 @@
         }, 300);
       }, { passive: true });
     });
+  </script>
+
+  <!-- ================================================================
+       Holiday layer: Christmas/New Year snow + Spring Festival greetings
+       Preview: add ?festival=2026-12-25 or ?festival=2027-02-07 to the URL
+       ================================================================ -->
+  <script>
+  (function initHolidayLayer() {
+    var parts = null;
+    try { parts = new URLSearchParams(location.search).get('festival'); } catch (e) {}
+    var match = parts && parts.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    var now = match ? new Date(+match[1], +match[2] - 1, +match[3], 12) : new Date();
+    var year = now.getFullYear(), month = now.getMonth() + 1;
+
+    // Lunar New Year dates (eve through +5 days); extend this table as needed.
+    var cnyDates = {
+      2025:'2025-01-28', 2026:'2026-02-17', 2027:'2027-02-06', 2028:'2028-01-26',
+      2029:'2029-02-13', 2030:'2030-02-03', 2031:'2031-01-23', 2032:'2032-02-11'
+    };
+    function inCnyWindow(y) {
+      var s = cnyDates[y];
+      if (!s) return false;
+      var p = s.split('-');
+      var start = new Date(+p[0], +p[1] - 1, +p[2] - 1, 0);
+      var end = new Date(start.getTime() + 6 * 86400000);
+      return now >= start && now <= end;
+    }
+    var isXmasNY = (month === 12 && now.getDate() >= 20) || (month === 1 && now.getDate() <= 5);
+    var isCny = inCnyWindow(year) || inCnyWindow(year - 1);
+    if (!isXmasNY && !isCny) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var css = document.createElement('style');
+    css.textContent =
+      '.holiday-layer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}' +
+      '.holiday-banner{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:96;' +
+      'max-width:calc(100vw - 32px);text-align:center;padding:9px 18px;border-radius:50px;' +
+      'border:1px solid var(--badge-hero-border);background:var(--bg-card);backdrop-filter:blur(12px);' +
+      '-webkit-backdrop-filter:blur(12px);color:var(--accent-light);font-size:0.82rem;font-weight:600;' +
+      'box-shadow:var(--shadow-card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.holiday-layer.is-cny .holiday-banner{border-color:rgba(239,68,68,.4);background:rgba(127,29,29,.42);color:#fde68a}' +
+      '[data-theme="light"] .holiday-layer.is-cny .holiday-banner{background:rgba(255,241,242,.94);color:#b91c1c}' +
+      '.holiday-snowflake{position:absolute;top:-12vh;color:rgba(255,255,255,.8);font-size:14px;' +
+      'text-shadow:0 0 8px rgba(255,255,255,.4);animation:holidayFall linear infinite;will-change:transform}' +
+      '[data-theme="light"] .holiday-snowflake{color:rgba(2,132,199,.5);text-shadow:none}' +
+      '@keyframes holidayFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(40px,112vh,0) rotate(320deg)}}' +
+      '.holiday-fw{position:absolute;font-size:34px;animation:holidayPop 1.7s ease-out forwards;will-change:transform,opacity}' +
+      '@keyframes holidayPop{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.15);opacity:1}100%{transform:scale(1.6) translateY(-24px);opacity:0}}';
+    document.head.appendChild(css);
+
+    var layer = document.createElement('div');
+    layer.className = 'holiday-layer' + (isCny ? ' is-cny' : '');
+    layer.setAttribute('aria-hidden', 'true');
+    var banner = document.createElement('div');
+    banner.className = 'holiday-banner';
+    function updateBanner() {
+      var en = document.documentElement.getAttribute('data-lang') === 'en';
+      banner.textContent = isCny
+        ? (en ? '🧧 Happy Lunar New Year ' + year + '!' : '🧧 恭祝大家 ' + year + ' 新春顺遂，阖家安康！')
+        : (en ? '🎄 Merry Christmas & Happy New Year!' : '🎄 圣诞快乐 · 元旦安康！');
+    }
+    updateBanner();
+    layer.appendChild(banner);
+
+    if (!reduce && isXmasNY) {
+      var flakes = window.innerWidth < 768 ? 6 : 12;
+      for (var i = 0; i < flakes; i++) {
+        var f = document.createElement('span');
+        f.className = 'holiday-snowflake';
+        f.textContent = '❄';
+        f.style.left = Math.random() * 100 + '%';
+        f.style.fontSize = (10 + Math.random() * 12) + 'px';
+        f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+        f.style.animationDuration = (11 + Math.random() * 14) + 's';
+        f.style.animationDelay = (-Math.random() * 18) + 's';
+        layer.appendChild(f);
+      }
+    }
+    document.body.appendChild(layer);
+
+    if (isCny && !reduce) {
+      function burst() {
+        for (var j = 0; j < 3; j++) {
+          var fw = document.createElement('span');
+          fw.className = 'holiday-fw';
+          fw.textContent = j % 2 ? '🎆' : '✨';
+          fw.style.left = (8 + Math.random() * 84) + '%';
+          fw.style.top = (12 + Math.random() * 48) + '%';
+          fw.style.fontSize = (24 + Math.random() * 24) + 'px';
+          fw.style.animationDelay = (j * 0.18) + 's';
+          layer.appendChild(fw);
+          setTimeout(function(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }, 2400, fw);
+        }
+      }
+      setTimeout(burst, 700);
+      setInterval(burst, 4200);
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(updateBanner).observe(document.documentElement, { attributes:true, attributeFilter:['data-lang'] });
+    }
+  })();
   </script>
 </body>
 </html>

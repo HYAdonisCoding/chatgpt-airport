@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh" data-season="summer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>教程 · 新手必看 — 机场订阅与美区 Apple ID</title>
+  <meta name="description" content="从线路常识、购买订阅、客户端配置到美区 Apple ID 注册与防封，一份能照着做的机场新手教程。">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" sizes="any" href="favicon.png">
+  <style>
+    :root {
+      --bg-primary: #08090d; --bg-secondary: #11131a;
+      --bg-card: rgba(14,16,22,0.52); --bg-card-hover: rgba(20,24,34,0.78);
+      --bg-card-solid: #11131a; --bg-nav: rgba(8,9,13,0.68);
+      --border-subtle: rgba(255,255,255,0.04); --border-card: rgba(255,255,255,0.06);
+      --text-primary: #f1f3f7; --text-secondary: #9399a8; --text-tertiary: #5e6576; --text-muted: #3d4352;
+      --pricing-bg: rgba(255,255,255,0.03); --faq-bg: rgba(255,255,255,0.015); --faq-hover: rgba(255,255,255,0.035);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px;
+      --shadow-card: 0 0 0 1px rgba(255,255,255,0.03), 0 1px 3px rgba(0,0,0,0.3), 0 4px 18px rgba(0,0,0,0.28);
+      --shadow-card-hover: 0 0 0 1px var(--border-glow), 0 4px 24px rgba(0,0,0,0.5), 0 0 60px var(--shadow-glow);
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+      --font-mono: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+      --transition-fast: 0.2s ease; --transition-base: 0.35s ease; --glass-blur: 16px;
+      --accent: #fb7185; --accent-light: #fecdd3; --accent-dim: #3d0a14;
+      --accent-secondary: #38bdf8; --accent-secondary-light: #bae6fd; --accent-secondary-dim: #0a2236;
+      --border-glow: rgba(251,113,133,0.16); --shadow-glow: 0 0 50px rgba(251,113,133,0.06);
+      --gradient-hero: linear-gradient(135deg, #11131a 0%, #170e14 40%, #0c1720 70%, #11131a 100%);
+      --gradient-btn: linear-gradient(135deg, #fb7185 0%, #e04d62 100%);
+      --gradient-title: linear-gradient(135deg, #fda4af 0%, #fb7185 45%, #38bdf8 100%);
+      --discount-bg: rgba(251,113,133,0.06); --discount-border: rgba(251,113,133,0.1);
+      --badge-hero-bg: rgba(251,113,133,0.06); --badge-hero-border: rgba(251,113,133,0.2);
+      --mesh-opacity: 0.07; --season-emoji: '🌊'; --season-name: '夏';
+    }
+    [data-season="spring"] { --accent:#f472b6; --accent-light:#fbcfe8; --accent-dim:#3d0a24; --accent-secondary:#34d399; --accent-secondary-light:#a7f3d0; --accent-secondary-dim:#0a2e1a; --border-glow:rgba(244,114,182,0.16); --shadow-glow:0 0 50px rgba(244,114,182,0.06); --gradient-hero:linear-gradient(135deg,#11131a 0%,#160f16 40%,#0d1812 70%,#11131a 100%); --gradient-btn:linear-gradient(135deg,#f472b6 0%,#d9468f 100%); --gradient-title:linear-gradient(135deg,#f9a8d4 0%,#f472b6 45%,#34d399 100%); --badge-hero-bg:rgba(244,114,182,0.06); --badge-hero-border:rgba(244,114,182,0.2); --mesh-opacity:0.07; --season-emoji:'🌸'; --season-name:'春'; }
+    [data-season="autumn"] { --accent:#f59e0b; --accent-light:#fde68a; --accent-dim:#3d2000; --accent-secondary:#f97316; --accent-secondary-light:#fed7aa; --accent-secondary-dim:#3d1200; --border-glow:rgba(245,158,11,0.16); --shadow-glow:0 0 50px rgba(245,158,11,0.06); --gradient-hero:linear-gradient(135deg,#11131a 0%,#19120a 40%,#1a1008 70%,#11131a 100%); --gradient-btn:linear-gradient(135deg,#f59e0b 0%,#d97706 100%); --gradient-title:linear-gradient(135deg,#fbbf24 0%,#f59e0b 45%,#f97316 100%); --badge-hero-bg:rgba(245,158,11,0.06); --badge-hero-border:rgba(245,158,11,0.2); --mesh-opacity:0.08; --season-emoji:'🍂'; --season-name:'秋'; }
+    [data-season="winter"] { --accent:#67e8f9; --accent-light:#cffafe; --accent-dim:#0a2836; --accent-secondary:#a78bfa; --accent-secondary-light:#ddd6fe; --accent-secondary-dim:#170a36; --border-glow:rgba(103,232,249,0.16); --shadow-glow:0 0 50px rgba(103,232,249,0.06); --gradient-hero:linear-gradient(135deg,#11131a 0%,#0e141c 40%,#120f1e 70%,#11131a 100%); --gradient-btn:linear-gradient(135deg,#67e8f9 0%,#22d3ee 100%); --gradient-title:linear-gradient(135deg,#a5f3fc 0%,#67e8f9 45%,#a78bfa 100%); --badge-hero-bg:rgba(103,232,249,0.06); --badge-hero-border:rgba(103,232,249,0.2); --mesh-opacity:0.07; --season-emoji:'❄️'; --season-name:'冬'; }
+    [data-theme="light"] { --bg-primary:#f5f7fb; --bg-secondary:#ffffff; --bg-card:rgba(255,255,255,0.7); --bg-card-hover:rgba(255,255,255,0.96); --bg-card-solid:#ffffff; --bg-nav:rgba(245,247,251,0.78); --border-subtle:rgba(0,0,0,0.05); --border-card:rgba(0,0,0,0.06); --text-primary:#111827; --text-secondary:#4b5563; --text-tertiary:#9ca3af; --text-muted:#d1d5db; --pricing-bg:rgba(0,0,0,0.02); --faq-bg:rgba(0,0,0,0.012); --faq-hover:rgba(0,0,0,0.03); --shadow-card:0 0 0 1px rgba(0,0,0,0.03),0 1px 2px rgba(0,0,0,0.03),0 3px 10px rgba(0,0,0,0.04),0 8px 26px rgba(0,0,0,0.05); --shadow-card-hover:0 0 0 1px var(--border-glow),0 2px 4px rgba(0,0,0,0.04),0 6px 18px rgba(0,0,0,0.06),0 14px 38px rgba(0,0,0,0.08),0 0 60px var(--shadow-glow); }
+    [data-theme="light"] { --accent:#e11d48; --accent-light:#be123c; --accent-dim:#ffe4e6; --accent-secondary:#0284c7; --accent-secondary-light:#0369a1; --accent-secondary-dim:#e0f2fe; --border-glow:rgba(225,29,72,0.22); --shadow-glow:0 0 36px rgba(225,29,72,0.08); --gradient-hero:linear-gradient(180deg,#f5f7fb 0%,#fdf2f4 50%,#f0f7fb 100%); --gradient-btn:linear-gradient(135deg,#e11d48 0%,#be123c 100%); --gradient-title:linear-gradient(135deg,#e11d48 0%,#fb7185 50%,#0284c7 100%); --discount-bg:rgba(225,29,72,0.05); --discount-border:rgba(225,29,72,0.12); --badge-hero-bg:rgba(225,29,72,0.07); --badge-hero-border:rgba(225,29,72,0.25); --mesh-opacity:0.035; --season-emoji:'🌊'; }
+    [data-theme="light"][data-season="spring"] { --accent:#db2777; --accent-light:#be185d; --accent-dim:#fce7f3; --accent-secondary:#059669; --accent-secondary-dim:#ecfdf5; --border-glow:rgba(219,39,119,0.22); --gradient-hero:linear-gradient(180deg,#f5f7fb 0%,#fdf2f7 50%,#f0faf5 100%); --gradient-btn:linear-gradient(135deg,#db2777 0%,#be185d 100%); --gradient-title:linear-gradient(135deg,#db2777 0%,#f472b6 50%,#059669 100%); --season-emoji:'🌸'; --season-name:'春'; }
+    [data-theme="light"][data-season="autumn"] { --accent:#d97706; --accent-light:#b45309; --accent-dim:#fffbeb; --accent-secondary:#ea580c; --accent-secondary-dim:#fff7ed; --border-glow:rgba(217,119,6,0.22); --gradient-hero:linear-gradient(180deg,#f5f7fb 0%,#fef9f0 50%,#fdf6ec 100%); --gradient-btn:linear-gradient(135deg,#d97706 0%,#b45309 100%); --gradient-title:linear-gradient(135deg,#d97706 0%,#f59e0b 50%,#ea580c 100%); --season-emoji:'🍂'; --season-name:'秋'; }
+    [data-theme="light"][data-season="winter"] { --accent:#0891b2; --accent-light:#0e7490; --accent-dim:#ecfeff; --accent-secondary:#7c3aed; --accent-secondary-dim:#f5f3ff; --border-glow:rgba(8,145,178,0.24); --gradient-hero:linear-gradient(180deg,#f5f7fb 0%,#f0f8fb 50%,#f4f2fb 100%); --gradient-btn:linear-gradient(135deg,#0891b2 0%,#0e7490 100%); --gradient-title:linear-gradient(135deg,#0891b2 0%,#67e8f9 50%,#7c3aed 100%); --season-emoji:'❄️'; --season-name:'冬'; }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:112px; -webkit-text-size-adjust:100%; }
+    body { font-family:var(--font-sans); background:var(--bg-primary); background-image:radial-gradient(ellipse 80% 50% at 50% -10%,var(--accent-dim) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 85% 90%,var(--accent-secondary-dim) 0%,transparent 60%); color:var(--text-primary); min-height:100vh; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; transition:background 0.5s ease,color 0.5s ease,background-image 0.8s ease; }
+    .bg-grid { position:fixed; inset:0; z-index:0; pointer-events:none; }
+    .bg-grid::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(128,128,128,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(128,128,128,0.018) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 10%,transparent 58%); }
+    .site-wrapper { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:0 24px; }
+
+    .nav { position:sticky; top:0; z-index:100; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); background:var(--bg-nav); border-bottom:1px solid var(--border-subtle); transition:background var(--transition-base); }
+    .nav-inner { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .nav-logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:var(--text-primary); text-decoration:none; letter-spacing:-0.01em; }
+    .nav-logo-icon { width:32px; height:32px; background:var(--gradient-btn); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:15px; color:#fff; }
+    .nav-actions { display:flex; align-items:center; gap:8px; }
+    .nav-btn { width:36px; height:36px; padding:0; border:1px solid var(--border-card); border-radius:var(--radius-sm); background:transparent; color:var(--text-secondary); cursor:pointer; font-size:0.85rem; text-decoration:none; display:flex; align-items:center; justify-content:center; transition:all var(--transition-fast); flex-shrink:0; font-weight:600; }
+    .nav-btn:hover { color:var(--accent); border-color:var(--border-glow); background:rgba(255,255,255,0.04); }
+    .nav-btn-lang { font-size:0.72rem; }
+    .reading-progress { position:fixed; top:0; left:0; height:2px; width:0; z-index:120; background:var(--gradient-btn); transition:width 0.1s linear; }
+
+    .hero { text-align:center; padding:72px 0 48px; position:relative; }
+    .mesh-orbs { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .mesh-orb { position:absolute; border-radius:50%; filter:blur(100px); opacity:var(--mesh-opacity); }
+    .mesh-orb-a { width:560px; height:560px; background:var(--accent-dim); top:-300px; left:-200px; animation:meshFloat1 22s ease-in-out infinite; }
+    .mesh-orb-b { width:500px; height:500px; background:var(--accent-secondary-dim); bottom:-280px; right:-180px; animation:meshFloat2 26s ease-in-out infinite; }
+    @keyframes meshFloat1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(50px,40px) scale(1.14)} 66%{transform:translate(-25px,70px) scale(0.9)} }
+    @keyframes meshFloat2 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(-60px,-25px) scale(1.18)} 66%{transform:translate(35px,-55px) scale(0.86)} }
+    .hero-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border:1px solid var(--badge-hero-border); border-radius:50px; background:var(--badge-hero-bg); color:var(--accent-light); font-size:0.78rem; font-weight:500; margin-bottom:22px; backdrop-filter:blur(8px); }
+    .hero-badge-dot { width:5px; height:5px; border-radius:50%; background:var(--accent); animation:pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero-title { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-0.03em; line-height:1.12; margin-bottom:16px; }
+    .hero-title .accent { background:var(--gradient-title); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-subtitle { font-size:1rem; color:var(--text-secondary); max-width:660px; margin:0 auto 28px; line-height:1.8; padding:0 8px; }
+    .hero-path { display:inline-flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .hero-path span { padding:6px 12px; border:1px solid var(--border-card); border-radius:50px; background:var(--bg-card); color:var(--text-tertiary); font-size:0.76rem; font-weight:600; }
+    .hero-path b { color:var(--accent); font-weight:600; }
+
+    .notice { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); padding:18px 26px; margin-bottom:26px; backdrop-filter:blur(12px); box-shadow:var(--shadow-card); }
+    .notice p { color:var(--text-secondary); font-size:0.88rem; line-height:1.8; margin:0; }
+    .notice strong { color:var(--accent); font-weight:600; }
+
+    .section-header { text-align:center; margin:52px 0 24px; }
+    .section-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-secondary); margin-bottom:8px; }
+    .section-title { font-size:1.6rem; font-weight:800; letter-spacing:-0.02em; }
+    .section-sub { font-size:0.85rem; color:var(--text-tertiary); margin-top:8px; overflow-wrap:anywhere; }
+
+    .toc { position:sticky; top:56px; z-index:90; display:flex; align-items:center; gap:8px; margin:0 0 26px; padding:10px 0; background:var(--bg-nav); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); overflow-x:auto; scrollbar-width:none; }
+    .toc::-webkit-scrollbar { display:none; }
+    .toc a { flex-shrink:0; white-space:nowrap; padding:8px 14px; border:1px solid var(--border-card); border-radius:50px; background:var(--bg-card); color:var(--text-secondary); text-decoration:none; font-size:0.8rem; font-weight:600; transition:all var(--transition-fast); }
+    .toc a:hover { color:var(--accent); border-color:var(--border-glow); transform:translateY(-2px); }
+    .toc a.hot { color:var(--accent-light); border-color:var(--badge-hero-border); background:var(--badge-hero-bg); }
+    .toc a.active { color:var(--accent); border-color:var(--border-glow); background:var(--badge-hero-bg); }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:24px; }
+    .card { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); padding:24px; backdrop-filter:blur(var(--glass-blur)); box-shadow:var(--shadow-card); transition:all 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .card:hover { border-color:var(--border-glow); background:var(--bg-card-hover); transform:translateY(-3px); box-shadow:var(--shadow-card-hover); }
+    .card-kicker { font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--accent-secondary); letter-spacing:0.08em; margin-bottom:8px; }
+    .card-title { font-size:1rem; font-weight:700; margin-bottom:10px; }
+    .card-body { font-size:0.85rem; color:var(--text-secondary); line-height:1.75; }
+    .card-body p { margin-bottom:8px; }
+    .card-body ol,.card-body ul { padding-left:18px; margin:8px 0; }
+    .card-body li { margin-bottom:6px; }
+    .card-body strong { color:var(--text-primary); font-weight:600; }
+    .card-body code,.inline-code { font-family:var(--font-mono); font-size:0.82em; padding:2px 6px; border-radius:5px; background:var(--pricing-bg); color:var(--accent-light); word-break:break-all; }
+    .card-emoji { font-size:1.4rem; margin-bottom:10px; display:block; }
+    .step-num { font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--accent); letter-spacing:0.08em; margin-bottom:10px; }
+    .step-tip { margin-top:14px; padding:10px 12px; border-left:2px solid var(--accent); border-radius:0 var(--radius-sm) var(--radius-sm) 0; background:var(--discount-bg); font-size:0.78rem; color:var(--text-tertiary); line-height:1.6; }
+    .step-tip b { color:var(--accent); font-weight:600; }
+    .note { margin-bottom:24px; padding:16px 20px; border:1px solid var(--border-card); border-radius:var(--radius-md); background:var(--pricing-bg); font-size:0.82rem; color:var(--text-secondary); line-height:1.75; }
+    .note strong { color:var(--accent); }
+
+    .table-wrap { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-card); }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    th,td { text-align:left; padding:14px 18px; border-bottom:1px solid var(--border-subtle); vertical-align:top; }
+    th { background:var(--pricing-bg); color:var(--text-tertiary); font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; }
+    td { color:var(--text-secondary); }
+    td:first-child { color:var(--text-primary); font-weight:600; white-space:nowrap; }
+    tbody tr:last-child td { border-bottom:none; }
+    a.ext { color:var(--accent); text-decoration:none; font-weight:600; }
+    a.ext:hover { text-decoration:underline; }
+
+    .client-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:24px; }
+    .client-card { background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); padding:20px 22px; box-shadow:var(--shadow-card); transition:all 0.35s cubic-bezier(0.16,1,0.3,1); }
+    .client-card:hover { border-color:var(--border-glow); background:var(--bg-card-hover); transform:translateY(-3px); box-shadow:var(--shadow-card-hover); }
+    .client-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .client-platform { padding:3px 10px; border:1px solid var(--badge-hero-border); border-radius:50px; background:var(--badge-hero-bg); color:var(--accent-light); font-size:0.72rem; font-weight:700; }
+    .client-name { font-size:1rem; font-weight:700; line-height:1.45; }
+    .client-links { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 12px; }
+    .client-link { display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border:1px solid var(--border-card); border-radius:var(--radius-sm); background:var(--pricing-bg); color:var(--text-secondary); font-size:0.78rem; font-weight:600; text-decoration:none; transition:all var(--transition-fast); word-break:break-all; }
+    .client-link:hover { color:var(--accent); border-color:var(--border-glow); transform:translateY(-1px); }
+    .client-link.primary { background:var(--gradient-btn); border-color:transparent; color:#fff; }
+    .client-link.primary:hover { color:#fff; box-shadow:var(--shadow-card-hover); }
+    .client-note { font-size:0.82rem; color:var(--text-secondary); line-height:1.75; overflow-wrap:anywhere; }
+    .client-note strong { color:var(--text-primary); font-weight:600; }
+
+    .apple-layout { display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start; }
+    .timeline { position:relative; padding-left:34px; }
+    .timeline::before { content:''; position:absolute; left:11px; top:12px; bottom:12px; width:1px; background:var(--border-card); }
+    .tl-item { position:relative; background:var(--bg-card); border:1px solid var(--border-card); border-radius:var(--radius-lg); padding:22px 24px; margin-bottom:16px; box-shadow:var(--shadow-card); }
+    .tl-item::before { content:''; position:absolute; left:-27px; top:26px; width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--badge-hero-bg); }
+    .tl-num { font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--accent); letter-spacing:0.08em; margin-bottom:8px; }
+    .tl-title { font-size:1rem; font-weight:700; margin-bottom:10px; }
+    .tl-body { font-size:0.86rem; color:var(--text-secondary); line-height:1.75; }
+    .tl-body p { margin-bottom:8px; }
+    .tl-body ol,.tl-body ul { padding-left:18px; margin:8px 0; }
+    .tl-body li { margin-bottom:6px; }
+    .tl-body strong { color:var(--text-primary); font-weight:600; }
+    .callout { border:1px solid var(--discount-border); background:var(--discount-bg); border-radius:var(--radius-lg); padding:20px 22px; position:sticky; top:76px; }
+    .callout-title { font-size:0.95rem; font-weight:700; color:var(--accent); margin-bottom:10px; }
+    .callout p { font-size:0.82rem; color:var(--text-secondary); line-height:1.8; margin-bottom:8px; }
+    .callout p:last-child { margin-bottom:0; }
+    .callout strong { color:var(--text-primary); }
+
+    .faq { margin-bottom:24px; }
+    .faq-list { border:1px solid var(--border-card); border-radius:var(--radius-lg); overflow:hidden; background:var(--bg-card); backdrop-filter:blur(var(--glass-blur)); }
+    .faq-item { border-bottom:1px solid var(--border-subtle); }
+    .faq-item:last-child { border-bottom:none; }
+    .faq-question { padding:17px 22px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:0.9rem; font-weight:600; color:var(--text-primary); transition:background var(--transition-fast); }
+    .faq-question:hover { background:var(--faq-hover); }
+    .faq-arrow { color:var(--text-tertiary); font-size:0.7rem; transition:transform var(--transition-fast); flex-shrink:0; }
+    .faq-item.open .faq-arrow { transform:rotate(180deg); color:var(--accent); }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.3s ease; }
+    .faq-item.open .faq-answer { max-height:900px; }
+    .faq-answer-inner { padding:0 22px 18px; font-size:0.84rem; color:var(--text-secondary); line-height:1.8; }
+    .faq-answer-inner p { margin-bottom:6px; }
+    .faq-answer-inner strong { color:var(--accent); font-weight:600; }
+
+    .back-top { position:fixed; right:22px; bottom:22px; z-index:94; width:42px; height:42px; border:1px solid var(--border-card); border-radius:50%; background:var(--bg-card); color:var(--accent); font-size:1.1rem; font-weight:700; cursor:pointer; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:var(--shadow-card); opacity:0; pointer-events:none; transform:translateY(10px); transition:all var(--transition-fast); }
+    .back-top.show { opacity:1; pointer-events:auto; transform:none; }
+    .back-top:hover { border-color:var(--border-glow); background:var(--bg-card-hover); }
+
+    .back-home { text-align:center; margin:48px 0 64px; }
+    .back-home a { display:inline-flex; align-items:center; gap:8px; padding:11px 22px; background:var(--gradient-btn); color:#fff; font-weight:600; font-size:0.86rem; border-radius:var(--radius-sm); text-decoration:none; transition:all var(--transition-fast); }
+    .back-home a:hover { transform:translateY(-2px); box-shadow:var(--shadow-card-hover); }
+    .footer { border-top:1px solid var(--border-subtle); }
+    .footer-inner { max-width:1200px; margin:0 auto; padding:20px 24px; text-align:center; font-size:0.8rem; color:var(--text-muted); }
+
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease,transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } .reveal{opacity:1;transform:none} }
+    @media (max-width:900px) { .apple-layout{grid-template-columns:1fr} .callout{position:static} }
+    @media (max-width:768px) { .site-wrapper{padding:0 16px} .nav-inner{padding:0 16px} .hero{padding:52px 0 36px} .card,.tl-item{padding:20px} th,td{padding:12px 14px} }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="返回主页"><span class="nav-logo-icon">✈</span><span data-i18n="navLogo">机场推荐</span></a>
+      <div class="nav-actions">
+        <a class="nav-btn" href="index.html" aria-label="返回主页" title="返回主页">🏠</a>
+        <button class="nav-btn nav-btn-season" id="season-toggle" aria-label="切换季节主题" title="四季主题"></button>
+        <button class="nav-btn" id="theme-toggle" aria-label="切换亮色/暗色模式" title="切换亮色/暗色模式">🌙</button>
+        <button class="nav-btn nav-btn-lang" id="lang-toggle" aria-label="Switch language" title="中/EN">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="site-wrapper">
+    <section class="hero" style="position:relative;">
+      <div class="mesh-orbs"><div class="mesh-orb mesh-orb-a"></div><div class="mesh-orb mesh-orb-b"></div></div>
+      <div class="hero-badge" style="position:relative;z-index:1;"><span class="hero-badge-dot"></span><span data-i18n="heroBadge">新手必看 · 从零到能用</span></div>
+      <h1 class="hero-title" style="position:relative;z-index:1;"><span data-i18n="heroTitle1">机场</span><span class="accent" data-i18n="heroTitle2">新手教程</span></h1>
+      <p class="hero-subtitle" style="position:relative;z-index:1;" data-i18n="heroSubtitle"></p>
+      <div class="hero-path" style="position:relative;z-index:1;"><span>1 · <b data-i18n="path1">懂原理</b></span><span>2 · <b data-i18n="path2">买与导入</b></span><span>3 · <b data-i18n="path3">装客户端</b></span><span>4 · <b data-i18n="path4">美区 ID</b></span><span>5 · <b data-i18n="path5">排错</b></span></div>
+    </section>
+
+    <div class="notice reveal"><p data-i18n-html="notice"></p></div>
+    <nav class="toc reveal" id="toc" aria-label="章节导航">
+      <a href="#basics" data-i18n="toc1">① 懂原理</a>
+      <a href="#quick" data-i18n="toc2">② 五步上手</a>
+      <a href="#clients" data-i18n="toc3">③ 客户端</a>
+      <a href="#apple" class="hot" data-i18n="toc4">④ 美区 Apple ID 🔥</a>
+      <a href="#plans" data-i18n="toc5">⑤ 套餐与排错</a>
+      <a href="#faq" data-i18n="toc6">⑥ FAQ</a>
+    </nav>
+
+    <div class="section-header reveal" id="basics"><div class="section-label" data-i18n="labelBasics">Know the Basics</div><div class="section-title" data-i18n="titleBasics">先懂一点，少踩坑</div><div class="section-sub" data-i18n="subBasics">三种线路、三种模式，看完就知道自己该买什么。</div></div>
+    <div class="grid" id="basics-cards"></div>
+    <div class="note reveal" data-i18n-html="noteModes"></div>
+
+    <div class="section-header reveal" id="quick"><div class="section-label" data-i18n="labelQuick">Get Started</div><div class="section-title" data-i18n="titleQuick">五步上手</div><div class="section-sub" data-i18n="subQuick">注册 → 买套餐 → 复制订阅 → 装客户端 → 导入连接。</div></div>
+    <div class="grid" id="steps"></div>
+
+    <div class="section-header reveal" id="clients"><div class="section-label" data-i18n="labelClients">Clients</div><div class="section-title" data-i18n="titleClients">客户端怎么选</div><div class="section-sub" data-i18n="subClients">一个设备装一个就够；注意 Android 没有真正的“小火箭”。</div></div>
+    <div class="client-grid" id="clients-body"></div>
+
+    <div class="section-header reveal" id="apple"><div class="section-label" data-i18n="labelApple">US Apple ID</div><div class="section-title" data-i18n="titleApple">美区 Apple ID 注册与防封（重点）</div><div class="section-sub" data-i18n="subApple">用于下载 Shadowrocket 等美区 App。中国大陆手机号就能注册，不用信用卡。</div></div>
+    <div class="apple-layout"><div class="timeline" id="apple-steps"></div><aside class="callout reveal" id="callout"></aside></div>
+
+    <div class="section-header reveal" id="plans"><div class="section-label" data-i18n="labelPlans">Plans & Fixes</div><div class="section-title" data-i18n="titlePlans">套餐规则与测速排错</div><div class="section-sub" data-i18n="subPlans">流量什么时候重置、慢了怎么查，都在这里。</div></div>
+    <div class="grid" id="plans-cards"></div>
+
+    <div class="section-header reveal" id="faq"><div class="section-label" data-i18n="labelFaq">FAQ</div><div class="section-title" data-i18n="titleFaq">常见问题</div></div>
+    <div class="faq reveal" id="faq-body"></div>
+
+    <div class="back-home"><a href="index.html" target="_blank" rel="noopener">✈ <span data-i18n="backHome">返回机场列表</span> ↗</a></div>
+  </div>
+
+  <button class="back-top" id="back-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+
+  <footer class="footer"><div class="footer-inner"><span id="footer-text"></span> · <span id="footer-update"></span></div></footer>
+
+  <script>
+    var I18N = {
+      zh: {
+        navLogo:'机场推荐', heroBadge:'新手必看 · 从零到能用', heroTitle1:'机场', heroTitle2:'新手教程',
+        heroSubtitle:'从线路常识、购买订阅、客户端配置，到美区 Apple ID 与测速排错 —— 不堆术语，照着做就能用。',
+        path1:'懂原理', path2:'买与导入', path3:'装客户端', path4:'美区 ID', path5:'排错',
+        notice:'⚠️ 本页为操作指引，<strong>不构成任何网络使用法律意见</strong>。请遵守所在地法律法规；套餐价格、设备数与活动规则以各机场官网为准。教程内容参考公开 WIKI 资料重新整理，非本站实测。',
+        labelBasics:'Know the Basics', titleBasics:'先懂一点，少踩坑', subBasics:'三种线路、三种模式，看完就知道自己该买什么。',
+        labelQuick:'Get Started', titleQuick:'五步上手', subQuick:'注册 → 买套餐 → 复制订阅 → 装客户端 → 导入连接。',
+        labelClients:'Clients', titleClients:'客户端怎么选', subClients:'一个设备装一个就够；注意 Android 没有真正的“小火箭”。',
+        thPlatform:'平台', thClient:'推荐客户端', thGet:'获取方式', thNote:'备注',
+        labelApple:'US Apple ID', titleApple:'美区 Apple ID 注册与防封（重点）', subApple:'用于下载 Shadowrocket 等美区 App。中国大陆手机号就能注册，不用信用卡。',
+        labelPlans:'Plans & Fixes', titlePlans:'套餐规则与测速排错', subPlans:'流量什么时候重置、慢了怎么查，都在这里。',
+        labelFaq:'FAQ', titleFaq:'常见问题', backHome:'返回机场列表',
+        toc1:'① 懂原理', toc2:'② 五步上手', toc3:'③ 客户端', toc4:'④ 美区 Apple ID 🔥', toc5:'⑤ 套餐与排错', toc6:'⑥ FAQ',
+        noteModes:'<strong>模式怎么选：</strong>日常永远用<strong>「规则 / Rule」</strong>——国内网站直连、国外走代理；「全局 / Global」只在排查冷门网站打不开时临时用；「直连 / Direct」等于没开代理。<strong>自动选择 / 故障转移</strong>不是独立开关：要在「手动选择」分组里点它们才生效。',
+        basics:[
+          {emoji:'💸',kicker:'DIRECT',title:'直连机场',body:'<p>你的设备直接连海外服务器。价格最低、节点多，但数据要经过国际出口，<strong>晚高峰容易拥堵、丢包</strong>，IP 纯净度一般。</p><p>适合：预算极低、大流量下载、备用。本站的良心云、一分机场都属于这一类。</p>'},
+          {emoji:'🚚',kicker:'RELAY',title:'中转机场',body:'<p>先把数据发到国内入口，再由入口转发到海外。能改善回程线路，也能隐藏后端 IP，<strong>性价比最高</strong>。</p><p>适合：绝大多数日常用户。Bigme、Riolu 等属于这一类。</p>'},
+          {emoji:'🛡️',kicker:'IPLC / IEPL',title:'专线机场',body:'<p>国内入口到海外出口走物理专线，不经公网拥堵。<strong>晚高峰和特殊时期最稳</strong>，但价格明显更高。</p><p>适合：跨境办公、对稳定性有硬要求的用户。</p>'},
+          {emoji:'🧭',kicker:'PROTOCOL',title:'协议看一眼',body:'<p>常见 <strong>VLESS / Trojan / SS / Hysteria2</strong>；良心云用 VLESS Reality + Hysteria2，一分机场用 VLESS + Hysteria2。</p><p>买之前确认客户端支持对应协议，旧客户端多半导不进来。</p>'}
+        ],
+        steps:[
+          {n:'STEP 01',title:'注册机场账号',body:'<p>进官网点「注册」，填账号密码。<strong>部分机场邮箱不需要验证，也不提供找回</strong>——账号密码一定记牢，别用会忘的随机串。</p><p>官网打不开时，换浏览器或稍后再试；已有代理的话切一个节点再访问。</p>',tip:'<b>提醒：</b>先月付试几天，满意再考虑长期套餐；机场运营有风险。'},
+          {n:'STEP 02',title:'购买订阅套餐',body:'<p>登录后进「购买订阅 / 套餐列表」→ 选流量档位 → 选周期 → 支付宝或微信支付 → 返回仪表盘。</p><p>套餐通常只是<strong>流量大小不同，速度和节点权限一样</strong>，按用量选即可。</p>',tip:'<b>怎么选：</b>流量大、天天用选月付；频率低、想备用防失联选不限时流量包。详见下方「套餐规则」。'},
+          {n:'STEP 03',title:'复制订阅链接',body:'<p>仪表盘点<strong>「一键订阅」/「订阅地址」</strong>，复制那串 https 开头的长链接。</p><p>订阅链接等同于账号钥匙：<strong>不要发给别人、不要贴到公开网页</strong>。怀疑泄露就在「个人中心 → 重置订阅」更换。</p>',tip:'<b>注意：</b>单条 VLESS / Hysteria2 配置链接不是订阅。要找的是能同步全部节点的「订阅地址」。'},
+          {n:'STEP 04',title:'安装客户端',body:'<p><strong>iOS</strong>：小火箭 Shadowrocket（需美区 ID）；<strong>Android</strong>：Clash Meta；<strong>Windows / macOS</strong>：Clash Verge Rev。下一节有各端的下载入口。</p><p>只从官方渠道（App Store / GitHub Releases / 本文给出的直链）下载，别装来路不明的改版。</p>',tip:'<b>免费替代：</b>iOS 还有 Clash Mi、Karing、Hiddify；Android 商店里号称“小火箭”的全是假的。'},
+          {n:'STEP 05',title:'导入并连接',body:'<p>客户端 → <strong>「从剪贴板导入」/「添加订阅」</strong> → 粘贴 → 点「更新订阅 / Pull」→ 在「手动选择」分组挑节点（或点自动选择）→ 打开系统代理。</p><p>模式保持<strong>「规则」</strong>；打开 <span class="inline-code">google.com</span> 或 YouTube 验证。</p>',tip:'<b>连不上：</b>换 2–3 个节点 → 刷新订阅 → 检查系统代理 / TUN 开关 → 换手机流量测试。'}
+        ],
+        clients:[
+          {platform:'iOS',tag:'付费',name:'Shadowrocket（小火箭）',links:[{t:'美区 App Store ↗',u:'https://apps.apple.com/us/app/shadowrocket/id932747118',primary:true}],note:'美区定价 <strong>$2.99 一次性买断</strong>，需美区 ID；支持 VLESS / Trojan / SS / Hysteria2 等主流协议。安装后允许添加 VPN 配置。'},
+          {platform:'iOS',tag:'免费',name:'Clash Mi / Karing / Hiddify',links:[{t:'Clash Mi ↗',u:'https://apps.apple.com/us/app/id6744321968'},{t:'Karing ↗',u:'https://apps.apple.com/us/app/id6472431552'},{t:'Hiddify ↗',u:'https://apps.apple.com/us/app/id6596777532'}],note:'美区 App Store 均可免费下载（上面直链也可打开）。Hiddify 对 VLESS / Reality 支持较全，Clash Mi 以 Clash 订阅为主；功能比小火箭少，胜在免费。'},
+          {platform:'Android',tag:'推荐',name:'Clash Meta for Android',links:[{t:'APK 直链 ↗',u:'https://storage.0443.link/d/qw-Local/clash/cmfa-2.11.30-meta-arm64-v8a-release.apk?sign=DAjgZ5NFc3hxngm0Sw088GLOrD4N7Yj1wLtjQfLHcg8=:0',primary:true},{t:'GitHub Releases ↗',u:'https://github.com/MetaCubeX/ClashMetaForAndroid/releases'}],note:'直链是 <strong>arm64-v8a</strong> 版（下载时注意文件名版本），更新版去 GitHub Releases 按芯片选包。备用：Nekobox / Flclash / v2rayNG；商店里的“小火箭”都是假的。'},
+          {platform:'Windows',tag:'',name:'Clash Verge Rev',links:[{t:'GitHub Releases ↗',u:'https://github.com/clash-verge-rev/clash-verge-rev/releases',primary:true}],note:'选 <strong>x64-setup.exe</strong>（Intel / AMD）或 <strong>arm64-setup.exe</strong>；导入订阅后打开系统代理即可。备选：Flclash、v2rayN。'},
+          {platform:'macOS',tag:'',name:'Clash Verge Rev',links:[{t:'GitHub Releases ↗',u:'https://github.com/clash-verge-rev/clash-verge-rev/releases',primary:true},{t:'Shadowrocket ↗',u:'https://apps.apple.com/us/app/shadowrocket/id932747118'}],note:'和 Windows 同一下载页：Apple Silicon 选 <strong>aarch64.dmg</strong>，Intel 选 <strong>x64.dmg</strong>。习惯 iOS 客户端也可用美区 Shadowrocket。'},
+          {platform:'路由器',tag:'进阶',name:'OpenWrt + Clash / PassWall',links:[],note:'按路由器型号刷固件，配置好订阅后全家设备共用。新手可跳过，先从手机 / 电脑开始。'}
+        ],
+        apple:[
+          {n:'PREPARE · 准备',title:'准备三样东西',body:'<ol><li><strong>干净邮箱</strong>：全新 Gmail / Outlook / iCloud 邮箱，<strong>不要用 QQ / 163</strong>，容易触发风控。这个邮箱是找回入口，务必记牢。</li><li><strong>手机号</strong>：中国大陆 <span class="inline-code">+86</span> 完全可用，用来收双重认证短信。</li><li><strong>出生日期</strong>：填 18 岁以上的真实日期并<strong>记下来</strong>，找回密码时会问。</li></ol><p><strong>网络环境：</strong>注册时不需要挂美国代理，IP 来回跳反而容易被风控；激活报错时再切美国节点重试。</p>'},
+          {n:'REGISTER · 注册',title:'网页注册苹果账户',body:'<ol><li>浏览器开<strong>无痕窗口</strong>，打开 <a class="ext" href="https://account.apple.com/account" target="_blank" rel="noopener">account.apple.com ↗</a>，点「创建你的 Apple 账户」；只认苹果官方域名。</li><li>邮箱、密码（<strong>8 位以上，含大小写字母和数字</strong>），<strong>国家 / 地区选美国</strong>，生日填 18 岁以上。</li><li>手机号选中国大陆 <span class="inline-code">+86</span>，完成<strong>邮箱验证码 + 短信验证码</strong>。收不到邮件先翻垃圾箱。</li></ol><p>此时账户已注册，但还不能下载 App —— 必须做下一步激活。</p>'},
+          {n:'ADDRESS · 免税地址',title:'准备免税州账单地址',body:'<p>美区买 App / 订阅会按州收税，选<strong>免税州</strong>可省约 7%–10%。首选 <strong>Oregon（俄勒冈州）</strong>，其次 Delaware、Montana、New Hampshire（Alaska 部分地区有税，不优先）。</p><p>地址别瞎编「123 abc street」，容易被风控。在 Google Maps 找一个当地真实公共场所（学校、酒店、商场）作为参考，例如：</p><p><span class="inline-code">12300 SW Broadway St, Beaverton, OR 97005, 电话 123-456-7890</span></p><p>城市 / 州 / 邮编要对应，建议自己搜一个类似的记下来。</p>'},
+          {n:'ACTIVATE · 激活',title:'在 App Store 激活（关键）',body:'<ol><li>打开 iPhone 的 <strong>App Store</strong>，右上角头像 → 滑到底部<strong>退出原账号</strong>。</li><li>再点头像，登录刚注册的美区号。弹「此 Apple ID 尚未在 iTunes 商店使用过」时点<strong>「检查 / Review」</strong>。</li><li>同意条款，<strong>付款方式务必选「无 / None」</strong>，账单地址填上一步的免税州地址。</li><li>显示「Apple ID 已完成」后，下载一个<strong>免费 App</strong> 验证。</li></ol><p><strong>找不到 None？</strong> 说明环境或地区异常：确认地区是美国、IP 没乱跳，换个时间或先填地址再试；别在网页端反复提交。</p>'},
+          {n:'SAFETY · 保管',title:'安全与充值',body:'<ul><li><strong>只在 App Store 登录</strong>，不要去「设置 → 登录 iPhone / iCloud」登录美区号，否则可能同步通讯录、甚至影响「查找我的 iPhone」。</li><li>下载完可以切回国区账号，已装的 App 仍可正常使用；<strong>更新时要切回购买它的美区账号</strong>（或用该 App 的购买记录登录）。</li><li>需要付费时，用<strong>美区 Apple Gift Card</strong> 充值（支付宝切旧金山或 Amazon 美区购买）；别在淘宝买超低价卡，容易被封；不要用生成的信用卡号尝试支付。</li><li>报错 <span class="inline-code">Contact iTunes Support</span> 通常是环境或地址异常，建议从头重来。<strong>不要买共享号</strong>：邮箱、验证手机、找回入口不在你手里，号随时会被找回。</li></ul>'}
+        ],
+        calloutTitle:'卡住了？看这里',
+        callout:[
+          '<strong>付款方式没有「无」？</strong> 回到 App Store 内的激活流程，确认地区为美国、注册 IP 稳定，换个时间或先填地址重试。',
+          '<strong>网页没有美国选项？</strong> 换无痕窗口，确认域名是 account.apple.com，页面底部地区为 United States。',
+          '<strong>注册时挂美国节点吗？</strong> 不需要。注册 IP 频繁变动反而容易被风控；只有激活报错时才切美国节点。',
+          '<strong>不要做的事：</strong>不要用 QQ / 163 邮箱、不要共用账号、不要把美区号登录 iCloud、不要用生成的信用卡信息支付。'
+        ],
+        plans:[
+          {emoji:'📅',title:'月付 vs 不限时',body:'<p><strong>月付套餐</strong>：每月按购买日重置流量，同价位流量更多，适合用量大的人。未到期续费只延长有效期、重置日不变；过期后重买，重置日变成新购买日。</p><p><strong>不限时流量包</strong>：用完才结束，不受到期影响，适合低频使用和备用。换套餐类型会放弃旧套餐，剩余流量直接消失；不限时包叠加也存在数据库迁移丢流量的风险。</p>'},
+          {emoji:'🚑',title:'续费套餐 vs 重置包',body:'<p><strong>马上要用网 → 买流量重置包</strong>：它立即生效，但有效期跟着当前套餐周期走（原套餐剩 7 天，重置包也只管 7 天）。</p><p><strong>为下期囤货 → 买续费套餐</strong>：付了钱也要等当前周期结束、重置日为 0 天才生效。流量用完却“刚买还不能上网”，多半就是买成了续费套餐。</p>'},
+          {emoji:'📱',title:'设备数超限',body:'<p>各家规则不同：良心云按档位 8–50 台；一分机场不限设备但禁止分享，且每日上限为套餐的 20%。</p><p>设备数超标时，订阅可能会被系统自动重置，表现是<strong>订阅突然无法更新</strong>。登录官网复制新订阅链接，在所有客户端删掉旧订阅再重新导入即可。</p>'},
+          {emoji:'📶',title:'测速：延迟 ≠ 速度',body:'<p>延迟低只代表响应快，不代表下载快。先<strong>关掉代理</strong>测本地宽带（如 ustc 测速站），再开代理测节点；节点速度不会超过你的本地网络上限。</p><p>按运营商试节点：移动晚高峰 QoS 较严，可试新加坡 / 日本专线；联通可试 AWS 日本、美国节点；电信宽带可试三网 / 低倍率节点。AI 服务优先选标注解锁的节点。</p>'},
+          {emoji:'🧪',title:'IP 纯净度与风控',body:'<p>节点测速全绿也不代表注册账号不会被封。Google / Telegram / Netflix 用的是企业级风控库，还会看浏览器指纹、时区、语言；同一 C 段被连坐也很常见。</p><p>注册重要账号时尽量用稳定的常用节点，别频繁切 IP；遇到无限验证码先换节点或改时间再试。</p>'}
+        ],
+        faq:[
+          ['订阅导入后节点全连不上？','<p>按这个顺序排查：① 客户端升级到最新版；② 订阅链接是完整的 https 长链接，不是单节点配置；③ 点「更新订阅」；④ 换 2–3 个节点；⑤ 确认「系统代理 / TUN」已打开、模式为「规则」；⑥ 用手机流量测试排除本地网络问题。</p>'],
+          ['为什么开着代理，国内 App 变卡 / 网易云变灰？','<p>多半是不小心切到了「全局模式」，国内流量也绕道海外。切回「规则模式」即可；需要彻底隐藏本地 IP 时才临时用全局。</p>'],
+          ['直连机场晚高峰很慢，正常吗？','<p>正常。低价直连没有专线带宽保障，入口机房和超售程度决定波动幅度。把它当备用和大流量下载用；追剧、办公、AI 工具建议用中转或专线机场。</p>'],
+          ['刚买的套餐为什么还不能用 / 几天就到期？','<p>刚买不能用：买成了「续费套餐」，要等当前周期结束才生效，急用请买「流量重置包」。几天就到期：买到的是「重置包」，它的有效期跟随原套餐剩余周期。</p>'],
+          ['设备数超限了怎么办？','<p>系统会重置订阅链接，导致订阅无法更新。登录官网复制新链接，在所有客户端删除旧订阅后重新导入；同时检查是否超出了套餐的设备上限。</p>'],
+          ['美区 Apple ID 能登录 iCloud 吗？','<p>不建议。只在 App Store 登录即可，iCloud 继续用原账号，照片、通讯录和「查找我的 iPhone」都不受影响。更不要购买共享账号。</p>'],
+          ['付款方式没有「无」怎么办？','<p>确认是在 App Store 内的激活流程、地区为美国、注册 IP 没乱跳；换时间或先填免税州地址再试。网页端反复提交通常没用。</p>'],
+          ['机场跑路了怎么办？','<p>只买最短周期，另备一家不同机场；订阅链接不要外泄，泄露及时重置。任何机场都有运营风险，本站信息不构成担保。</p>']
+        ],
+        footerText:'© 2026 Eason 版权所有 · ✈ 机场推荐', footerUpdate:'教程更新于 2026-11-28'
+      },
+      en: {
+        navLogo:'Proxy Picks', heroBadge:'Start here · From zero to working', heroTitle1:'Airport', heroTitle2:'Beginner Guide',
+        heroSubtitle:'Line types, buying a plan, client setup, a US Apple ID, and troubleshooting — no jargon, just steps you can follow.',
+        path1:'Basics', path2:'Buy & import', path3:'Clients', path4:'US Apple ID', path5:'Fixes',
+        notice:'⚠️ This page is a technical walkthrough, <strong>not legal advice</strong>. Follow the laws where you live. Plans, device caps and promos change — always check the provider\'s official site. Reorganized from public WIKI material; not independently tested by this site.',
+        labelBasics:'Know the Basics', titleBasics:'Know a little, avoid pitfalls', subBasics:'Three line types and three proxy modes — then you know what to buy.',
+        labelQuick:'Get Started', titleQuick:'Five steps to connect', subQuick:'Sign up → buy a plan → copy subscription → install a client → import & connect.',
+        labelClients:'Clients', titleClients:'Pick a client', subClients:'One per device is enough — and there is no real “Shadowrocket” on Android.',
+        thPlatform:'Platform', thClient:'Recommended', thGet:'Get it', thNote:'Notes',
+        labelApple:'US Apple ID', titleApple:'US Apple ID setup & anti-ban (key section)', subApple:'For US-only apps like Shadowrocket. A mainland +86 phone number works; no credit card needed.',
+        labelPlans:'Plans & Fixes', titlePlans:'Plan rules & troubleshooting', subPlans:'When traffic resets and what to check when things slow down.',
+        labelFaq:'FAQ', titleFaq:'Common issues', backHome:'Back to provider list',
+        toc1:'① Basics', toc2:'② Five steps', toc3:'③ Clients', toc4:'④ US Apple ID 🔥', toc5:'⑤ Plans & fixes', toc6:'⑥ FAQ',
+        noteModes:'<strong>Which mode?</strong> Use <strong>Rule</strong> mode day to day — domestic sites go direct, foreign sites use the proxy. Use <strong>Global</strong> only to troubleshoot a rare site that will not open; <strong>Direct</strong> means the proxy is effectively off. <strong>Auto Select / Fallback</strong> are not standalone switches: pick them inside the “Manual Select” group to activate them.',
+        basics:[
+          {emoji:'💸',kicker:'DIRECT',title:'Direct-connect',body:'<p>Your device connects straight to an overseas server. Cheapest and plenty of nodes, but traffic crosses the international gateway — <strong>peak hours mean congestion and packet loss</strong>, and IP reputation is average.</p><p>Good for: tight budgets, heavy downloads, backup. Liangxin Cloud and YFJC are in this category.</p>'},
+          {emoji:'🚚',kicker:'RELAY',title:'Relay / Transit',body:'<p>Data first goes to a domestic entry server, then gets forwarded overseas. Improves the return path and hides backend IPs — <strong>the best value for most users</strong>.</p><p>Good for: everyday use. Bigme and Riolu are in this category.</p>'},
+          {emoji:'🛡️',kicker:'IPLC / IEPL',title:'Dedicated line',body:'<p>The domestic entry and overseas exit are linked by a physical private line, bypassing public congestion. <strong>Most stable during peak hours</strong>, at a higher price.</p><p>Good for: cross-border work and hard reliability requirements.</p>'},
+          {emoji:'🧭',kicker:'PROTOCOL',title:'Check the protocol',body:'<p>Common ones: <strong>VLESS / Trojan / SS / Hysteria2</strong>. Liangxin Cloud uses VLESS Reality + Hysteria2; YFJC uses VLESS + Hysteria2.</p><p>Make sure your client supports them — outdated clients often fail to import.</p>'}
+        ],
+        steps:[
+          {n:'STEP 01',title:'Sign up',body:'<p>Open the provider site → Register → pick a username and password. <strong>Some providers do not verify email or offer password recovery</strong> — write your credentials down.</p><p>If the site will not load, try another browser, wait a bit, or switch nodes if you already have a proxy.</p>',tip:'<b>Tip:</b> Pay monthly first. Proxy services carry operational risk.'},
+          {n:'STEP 02',title:'Buy a plan',body:'<p>Log in → “Purchase / Plans” → choose a traffic tier → choose the period → pay with Alipay or WeChat → return to the dashboard.</p><p>Plans usually differ only in <strong>traffic volume</strong>; speed and node access are the same.</p>',tip:'<b>How to choose:</b> Heavy use → monthly plan. Light use / backup → one-time traffic package.'},
+          {n:'STEP 03',title:'Copy the subscription URL',body:'<p>In the dashboard click <strong>“One-click subscription” / “Subscribe”</strong> and copy the long https URL.</p><p>It is your account key: <strong>never share it or post it publicly</strong>. If leaked, go to “Profile → Reset subscription”.</p>',tip:'<b>Note:</b> A single VLESS/Hysteria2 config is not a subscription — you want the URL that syncs all nodes.'},
+          {n:'STEP 04',title:'Install a client',body:'<p><strong>iOS</strong>: Shadowrocket (needs a US Apple ID); <strong>Android</strong>: Clash Meta; <strong>Windows/macOS</strong>: Clash Verge Rev. Download links are in the next section.</p><p>Use official channels only (App Store / GitHub Releases / the direct links below) — avoid modified builds.</p>',tip:'<b>Free iOS options:</b> Clash Mi, Karing, Hiddify. Any “Shadowrocket” in Android stores is fake.'},
+          {n:'STEP 05',title:'Import & connect',body:'<p>Client → <strong>“Import from clipboard” / “Add subscription”</strong> → paste → update (Pull) → pick a node in “Manual Select” (or choose Auto Select) → enable system proxy.</p><p>Keep <strong>Rule</strong> mode; verify with <span class="inline-code">google.com</span> or YouTube.</p>',tip:'<b>If it fails:</b> try 2–3 nodes, refresh the subscription, check system proxy / TUN, then test on mobile data.'}
+        ],
+        clients:[
+          {platform:'iOS',tag:'Paid',name:'Shadowrocket',links:[{t:'US App Store ↗',u:'https://apps.apple.com/us/app/shadowrocket/id932747118',primary:true}],note:'<strong>$2.99 one-time purchase</strong> on the US App Store; needs a US Apple ID. Supports VLESS / Trojan / SS / Hysteria2. Allow the VPN configuration prompt after install.'},
+          {platform:'iOS',tag:'Free',name:'Clash Mi / Karing / Hiddify',links:[{t:'Clash Mi ↗',u:'https://apps.apple.com/us/app/id6744321968'},{t:'Karing ↗',u:'https://apps.apple.com/us/app/id6472431552'},{t:'Hiddify ↗',u:'https://apps.apple.com/us/app/id6596777532'}],note:'All free on the US App Store (links above). Hiddify covers VLESS / Reality well; Clash Mi focuses on Clash subscriptions. Fewer features than Shadowrocket, but free.'},
+          {platform:'Android',tag:'Recommended',name:'Clash Meta for Android',links:[{t:'Direct APK ↗',u:'https://storage.0443.link/d/qw-Local/clash/cmfa-2.11.30-meta-arm64-v8a-release.apk?sign=DAjgZ5NFc3hxngm0Sw088GLOrD4N7Yj1wLtjQfLHcg8=:0',primary:true},{t:'GitHub Releases ↗',u:'https://github.com/MetaCubeX/ClashMetaForAndroid/releases'}],note:'Direct link is <strong>arm64-v8a</strong> (check the version in the file name); get newer builds from GitHub Releases. Alternatives: Nekobox / Flclash / v2rayNG. Any “Shadowrocket” in app stores is fake.'},
+          {platform:'Windows',tag:'',name:'Clash Verge Rev',links:[{t:'GitHub Releases ↗',u:'https://github.com/clash-verge-rev/clash-verge-rev/releases',primary:true}],note:'Pick <strong>x64-setup.exe</strong> (Intel / AMD) or <strong>arm64-setup.exe</strong>; import the subscription, then enable system proxy. Alternatives: Flclash, v2rayN.'},
+          {platform:'macOS',tag:'',name:'Clash Verge Rev',links:[{t:'GitHub Releases ↗',u:'https://github.com/clash-verge-rev/clash-verge-rev/releases',primary:true},{t:'Shadowrocket ↗',u:'https://apps.apple.com/us/app/shadowrocket/id932747118'}],note:'Same releases page as Windows: <strong>aarch64.dmg</strong> for Apple Silicon, <strong>x64.dmg</strong> for Intel. US-store Shadowrocket works too.'},
+          {platform:'Router',tag:'Advanced',name:'OpenWrt + Clash / PassWall',links:[],note:'Flash firmware matching your router model, then share one subscription across the whole network. Skip this if you are just getting started.'}
+        ],
+        apple:[
+          {n:'PREPARE',title:'What you need',body:'<ol><li><strong>A clean email</strong>: a fresh Gmail / Outlook / iCloud address — <strong>avoid QQ / 163</strong> (higher fraud risk). This is your recovery entry; remember it.</li><li><strong>Phone number</strong>: your mainland <span class="inline-code">+86</span> number works for two-factor SMS.</li><li><strong>Birthdate</strong>: 18+ and <strong>write it down</strong> — you may need it for recovery.</li></ol><p><strong>Network:</strong> you do not need a US proxy while registering; a jumping IP can trigger risk controls. Switch to a US node only if activation fails.</p>'},
+          {n:'REGISTER',title:'Create the account on the web',body:'<ol><li>Open an <strong>incognito window</strong> and visit <a class="ext" href="https://account.apple.com/account" target="_blank" rel="noopener">account.apple.com ↗</a> → “Create Your Apple Account”. Only enter details on Apple\'s official domain.</li><li>Email, password (<strong>8+ characters, upper/lowercase and numbers</strong>), <strong>Country/Region: United States</strong>, birthdate 18+.</li><li>Phone country code <span class="inline-code">+86</span>, then complete <strong>email + SMS verification</strong>. Check spam if needed.</li></ol><p>The account exists now, but downloads require activation — do the next step.</p>'},
+          {n:'ADDRESS',title:'Prepare a tax-free billing address',body:'<p>Purchases in the US App Store are taxed by state. A <strong>tax-free state</strong> saves roughly 7–10%: <strong>Oregon</strong> first, then Delaware, Montana, New Hampshire (parts of Alaska have tax).</p><p>Do not invent “123 abc street” — that can trigger risk checks. Find a real public place (school, hotel, mall) on Google Maps as reference, for example:</p><p><span class="inline-code">12300 SW Broadway St, Beaverton, OR 97005, tel 123-456-7890</span></p><p>City, state and ZIP must match; pick a similar address of your own and keep a note of it.</p>'},
+          {n:'ACTIVATE',title:'Activate in the App Store (key step)',body:'<ol><li>Open <strong>App Store</strong>, tap your profile picture, scroll down and <strong>sign out</strong> of the current account.</li><li>Tap the profile icon and sign in with the new US account. If asked to <strong>“Review”</strong>, agree and continue.</li><li>Set payment method to <strong>“None”</strong>, enter the tax-free billing address, and save.</li><li>Once “Apple ID complete” appears, download any <strong>free app</strong> to confirm it works.</li></ol><p><strong>No “None”?</strong> The region or environment looks abnormal: confirm the region is the US, avoid a jumping IP, try later or fill in the address first. Do not keep resubmitting on the web.</p>'},
+          {n:'SAFETY',title:'Safety & top-ups',body:'<ul><li><strong>Sign in only in the App Store</strong>, not under “Settings → Sign in to iPhone / iCloud”, to avoid syncing contacts or affecting Find My.</li><li>After downloading you can switch back to your home account — installed apps keep working. <strong>To update them, sign back in with the US account that bought them.</strong></li><li>For paid apps, top up with a <strong>US Apple Gift Card</strong> (Alipay with San Francisco region, or Amazon US). Avoid ultra-cheap cards from Taobao and never try generated credit-card numbers.</li><li><span class="inline-code">Contact iTunes Support</span> errors usually mean a bad environment or address — start over. <strong>Never buy shared accounts</strong>: if someone else controls the recovery email/phone, they can take it back at any time.</li></ul>'}
+        ],
+        calloutTitle:'Stuck? Read this',
+        callout:[
+          '<strong>No “None” payment option?</strong> Go back to the App Store activation flow, confirm region is the US and the IP is stable; try later or fill in the address first.',
+          '<strong>No United States option on the web?</strong> Use an incognito window; confirm the domain is account.apple.com and the footer region is United States.',
+          '<strong>US proxy during signup?</strong> Not needed. A jumping registration IP can trigger risk controls; switch to a US node only if activation fails.',
+          '<strong>Do not:</strong> use QQ/163 email, share accounts, sign the US account into iCloud, or try generated credit-card numbers.'
+        ],
+        plans:[
+          {emoji:'📅',title:'Monthly vs one-time',body:'<p><strong>Monthly plans</strong> reset traffic on the purchase date each month; more traffic for the same price, ideal for heavy users. Renewing early only extends the end date and keeps the reset date; after expiry, the reset date becomes the new purchase date.</p><p><strong>One-time packages</strong> end only when the traffic is used up and ignore expiry — good for light use and backup. Switching plan types discards the old plan and its remaining traffic; stacking one-time packages can also lose traffic during database migrations.</p>'},
+          {emoji:'🚑',title:'Renewal vs reset pack',body:'<p><strong>Need data right now → buy a traffic reset pack.</strong> It takes effect immediately but inherits the remaining days of your current cycle (7 days left = 7 days valid).</p><p><strong>Stocking up → buy a renewal plan.</strong> You have paid, but it only activates when the current cycle ends (reset day 0). If traffic runs out and your new plan “does not work”, you probably bought a renewal.</p>'},
+          {emoji:'📱',title:'Device limits',body:'<p>Rules vary: Liangxin Cloud allows 8–50 devices by plan; YFJC has no device cap but forbids sharing and limits daily usage to 20% of the plan.</p><p>Exceeding the limit may auto-reset your subscription, shown as <strong>“subscription cannot update”</strong>. Copy the new URL from the provider site, delete the old subscription in every client, and re-import.</p>'},
+          {emoji:'📶',title:'Latency is not speed',body:'<p>Low latency only means quick response, not fast downloads. First test your local connection with the proxy <strong>off</strong>, then test the node; a node cannot exceed your local line speed.</p><p>Try nodes by ISP: China Mobile users often face strict evening QoS — try Singapore/Japan relays; Unicom users can try AWS Japan or US nodes; Telecom users can try three-network or low-ratio nodes. For AI services, pick nodes marked as unlocked.</p>'},
+          {emoji:'🧪',title:'IP reputation & risk control',body:'<p>A node passing speed tests can still fail account registration. Google, Telegram and Netflix use enterprise-grade risk databases plus browser fingerprint, timezone and language checks; whole subnets can be blocked too.</p><p>Use a stable, familiar node for important sign-ups and avoid switching IPs repeatedly. For endless CAPTCHAs, change node or try later.</p>'}
+        ],
+        faq:[
+          ['All nodes fail after importing?','<p>Check in order: ① update the client; ② the subscription URL is a complete https URL, not a single-node config; ③ tap “Update subscription”; ④ try 2–3 nodes; ⑤ enable system proxy / TUN and use Rule mode; ⑥ test on mobile data to rule out local network issues.</p>'],
+          ['Domestic apps slow or My Music regional after connecting?','<p>You are likely in Global mode, routing domestic traffic abroad too. Switch back to Rule mode; use Global only when you need to hide your local IP.</p>'],
+          ['Is a direct-connect line slow at peak hours normal?','<p>Yes. Budget direct lines have no guaranteed bandwidth. Use them for backup and heavy downloads; use relay/dedicated providers for streaming, work and AI tools.</p>'],
+          ['Why does a new plan not work, or expire in days?','<p>Not working: you bought a renewal plan — it activates only after the current cycle ends. Use a reset pack if you need data now. Expiring quickly: you bought a reset pack, whose validity follows the remaining days of your original plan.</p>'],
+          ['What if the device limit is exceeded?','<p>The system resets the subscription URL, so it cannot update. Copy the new URL from the provider site, delete the old subscription in all clients, and re-import; also check the plan\'s device cap.</p>'],
+          ['Can I sign the US account into iCloud?','<p>Not recommended. Use it only in the App Store and keep iCloud on your original account, so photos, contacts and Find My are unaffected. Never buy a shared account.</p>'],
+          ['No “None” payment option?','<p>Confirm you are in the App Store activation flow, the region is the US, and your IP is stable; try later or fill in the tax-free address first. Repeated web submissions usually do not help.</p>'],
+          ['What if the provider shuts down?','<p>Buy the shortest plan, keep a second provider as backup, and reset your subscription URL if it leaks. All proxy services carry operational risk; this site is not a guarantee.</p>']
+        ],
+        footerText:'© 2026 Eason · ✈ Proxy Picks', footerUpdate:'Guide updated 2026-11-28'
+      }
+    };
+
+    var currentLang = 'zh';
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || k; }
+    function setText(selector, value) { var el = document.querySelector(selector); if (el) el.textContent = value; }
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(function(el) { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.querySelectorAll('[data-i18n-html]').forEach(function(el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+      renderCards('basics-cards', I18N[currentLang].basics, 'kicker');
+      renderCards('steps', I18N[currentLang].steps, 'n', true);
+      renderCards('plans-cards', I18N[currentLang].plans, null);
+      renderClients(); renderApple(); renderFaq();
+      setText('#footer-text', t('footerText')); setText('#footer-update', t('footerUpdate'));
+      initReveal();
+    }
+    function renderCards(id, arr, kickerKey, isStep) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = arr.map(function(s) {
+        var head = s.emoji ? '<span class="card-emoji">' + s.emoji + '</span>' : '';
+        if (kickerKey) head += '<div class="' + (isStep ? 'step-num' : 'card-kicker') + '">' + s[kickerKey] + '</div>';
+        var foot = s.tip ? '<div class="step-tip">' + s.tip + '</div>' : '';
+        return '<article class="card reveal">' + head + '<div class="card-title">' + s.title + '</div><div class="card-body">' + s.body + '</div>' + foot + '</article>';
+      }).join('');
+    }
+    function renderClients() {
+      document.getElementById('clients-body').innerHTML = I18N[currentLang].clients.map(function(c) {
+        var tag = c.tag ? '<span class="client-platform">' + c.tag + '</span>' : '';
+        var links = c.links.length ? '<div class="client-links">' + c.links.map(function(a) {
+          return '<a class="client-link' + (a.primary ? ' primary' : '') + '" href="' + a.u + '" target="_blank" rel="noopener">' + a.t + '</a>';
+        }).join('') + '</div>' : '';
+        return '<article class="client-card reveal"><div class="client-head"><span class="client-platform">' + c.platform + '</span>' + tag + '</div>' +
+          '<div class="client-name">' + c.name + '</div>' + links + '<div class="client-note">' + c.note + '</div></article>';
+      }).join('');
+    }
+    function renderApple() {
+      document.getElementById('apple-steps').innerHTML = I18N[currentLang].apple.map(function(s) {
+        return '<div class="tl-item reveal"><div class="tl-num">' + s.n + '</div><div class="tl-title">' + s.title + '</div><div class="tl-body">' + s.body + '</div></div>';
+      }).join('');
+      document.getElementById('callout').innerHTML = '<div class="callout-title">' + t('calloutTitle') + '</div>' +
+        I18N[currentLang].callout.map(function(p) { return '<p>' + p + '</p>'; }).join('');
+    }
+    function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+    window.toggleFaq = toggleFaq;
+    function renderFaq() {
+      document.getElementById('faq-body').innerHTML = '<div class="faq-list">' + I18N[currentLang].faq.map(function(q, i) {
+        return '<div class="faq-item' + (i === 0 ? ' open' : '') + '"><div class="faq-question" onclick="toggleFaq(this)">' + q[0] + '<span class="faq-arrow">▼</span></div><div class="faq-answer"><div class="faq-answer-inner">' + q[1] + '</div></div></div>';
+      }).join('') + '</div>';
+    }
+    var revealObserver = null;
+    function revealInView() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight - 20 && r.bottom > 20) el.classList.add('visible');
+      });
+    }
+    function initReveal() {
+      if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); }); return; }
+      if (!revealObserver) revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold:0.05, rootMargin:'0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+      revealInView();
+    }
+    if (!window.__tutorialRevealBound) {
+      window.__tutorialRevealBound = true;
+      window.addEventListener('scroll', revealInView, { passive:true });
+      window.addEventListener('hashchange', function() { setTimeout(revealInView, 50); });
+    }
+    setTimeout(revealInView, 600);
+
+    (function initSeason() {
+      var html = document.documentElement, toggle = document.getElementById('season-toggle');
+      var seasons = ['spring','summer','autumn','winter'];
+      var cycle = ['auto','spring','summer','autumn','winter'];
+      var emojis = { spring:'🌸', summer:'🌊', autumn:'🍂', winter:'❄️' };
+      var names = { spring:'春', summer:'夏', autumn:'秋', winter:'冬' };
+      function autoSeason() {
+        var m = new Date().getMonth() + 1;
+        return m >= 3 && m <= 5 ? 'spring' : (m >= 6 && m <= 8 ? 'summer' : (m >= 9 && m <= 10 ? 'autumn' : 'winter')); // 11 月起算冬季
+      }
+      try {
+        if (new URLSearchParams(location.search).get('season') === 'reset') {
+          localStorage.removeItem('season');
+          localStorage.removeItem('seasonChoice');
+        }
+      } catch (e) {}
+      try { localStorage.removeItem('season'); } catch (e) {}
+
+      var choice = 'auto';
+      try {
+        var saved = localStorage.getItem('seasonChoice');
+        if (saved === 'auto' || seasons.indexOf(saved) !== -1) choice = saved;
+      } catch (e) {}
+      function apply() {
+        var s = choice === 'auto' ? autoSeason() : choice;
+        html.setAttribute('data-season', s);
+        toggle.textContent = emojis[s];
+        toggle.title = '当前：' + names[s] + '季主题' + (choice === 'auto' ? '（自动）' : '') + ' · 点击循环切换（末档为自动）';
+      }
+      apply();
+      toggle.addEventListener('click', function() {
+        choice = cycle[(cycle.indexOf(choice) + 1) % cycle.length];
+        try { localStorage.setItem('seasonChoice', choice); } catch (e) {}
+        apply();
+      });
+    })();
+
+    (function initTheme() {
+      var html = document.documentElement, toggle = document.getElementById('theme-toggle');
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') html.setAttribute('data-theme', saved);
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) html.setAttribute('data-theme', 'light');
+      function update() { toggle.textContent = html.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️'; }
+      update();
+      toggle.addEventListener('click', function() {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next); localStorage.setItem('theme', next); update();
+      });
+    })();
+
+    (function initLang() {
+      var html = document.documentElement, toggle = document.getElementById('lang-toggle');
+      if (localStorage.getItem('lang') === 'en') { currentLang = 'en'; html.setAttribute('data-lang', 'en'); }
+      function update() { toggle.textContent = currentLang === 'zh' ? 'EN' : '中'; }
+      update();
+      toggle.addEventListener('click', function() {
+        currentLang = currentLang === 'zh' ? 'en' : 'zh';
+        html.setAttribute('data-lang', currentLang); localStorage.setItem('lang', currentLang);
+        update(); applyI18n();
+      });
+    })();
+
+    (function initSectionNav() {
+      var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+      var sections = links.map(function(a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var bar = document.getElementById('reading-progress');
+      var topBtn = document.getElementById('back-top');
+      var activeId = '';
+      function setActive(id) {
+        if (id === activeId) return;
+        activeId = id;
+        links.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+      }
+      function updateActive() {
+        if (!sections.length) return;
+        var cur = sections[0].id;
+        sections.forEach(function(s) { if (s.getBoundingClientRect().top <= 150) cur = s.id; });
+        setActive(cur);
+      }
+      function onScroll() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+        topBtn.classList.toggle('show', h.scrollTop > 600);
+        updateActive();
+      }
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll);
+      topBtn.addEventListener('click', function() { window.scrollTo({ top:0, behavior:'smooth' }); });
+      onScroll();
+    })();
+
+    document.addEventListener('DOMContentLoaded', function() { applyI18n(); initReveal(); });
+  </script>
+
+  <!-- Holiday layer: preview with ?festival=2026-12-25 or ?festival=2027-02-07 -->
+  <script>
+  (function initHolidayLayer() {
+    var override = null;
+    try { override = new URLSearchParams(location.search).get('festival'); } catch (e) {}
+    var match = override && override.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    var now = match ? new Date(+match[1], +match[2] - 1, +match[3], 12) : new Date();
+    var year = now.getFullYear(), month = now.getMonth() + 1;
+    var cnyDates = {
+      2025:'2025-01-28', 2026:'2026-02-17', 2027:'2027-02-06', 2028:'2028-01-26',
+      2029:'2029-02-13', 2030:'2030-02-03', 2031:'2031-01-23', 2032:'2032-02-11'
+    };
+    function inCnyWindow(y) {
+      var s = cnyDates[y];
+      if (!s) return false;
+      var p = s.split('-');
+      var start = new Date(+p[0], +p[1] - 1, +p[2] - 1, 0);
+      var end = new Date(start.getTime() + 6 * 86400000);
+      return now >= start && now <= end;
+    }
+    var isXmasNY = (month === 12 && now.getDate() >= 20) || (month === 1 && now.getDate() <= 5);
+    var isCny = inCnyWindow(year) || inCnyWindow(year - 1);
+    if (!isXmasNY && !isCny) return;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var css = document.createElement('style');
+    css.textContent =
+      '.holiday-layer{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}' +
+      '.holiday-banner{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:96;' +
+      'max-width:calc(100vw - 32px);text-align:center;padding:9px 18px;border-radius:50px;' +
+      'border:1px solid var(--badge-hero-border);background:var(--bg-card);backdrop-filter:blur(12px);' +
+      '-webkit-backdrop-filter:blur(12px);color:var(--accent-light);font-size:0.82rem;font-weight:600;' +
+      'box-shadow:var(--shadow-card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.holiday-layer.is-cny .holiday-banner{border-color:rgba(239,68,68,.4);background:rgba(127,29,29,.42);color:#fde68a}' +
+      '[data-theme="light"] .holiday-layer.is-cny .holiday-banner{background:rgba(255,241,242,.94);color:#b91c1c}' +
+      '.holiday-snowflake{position:absolute;top:-12vh;color:rgba(255,255,255,.8);font-size:14px;' +
+      'text-shadow:0 0 8px rgba(255,255,255,.4);animation:holidayFall linear infinite;will-change:transform}' +
+      '[data-theme="light"] .holiday-snowflake{color:rgba(2,132,199,.5);text-shadow:none}' +
+      '@keyframes holidayFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}100%{transform:translate3d(40px,112vh,0) rotate(320deg)}}' +
+      '.holiday-fw{position:absolute;font-size:34px;animation:holidayPop 1.7s ease-out forwards;will-change:transform,opacity}' +
+      '@keyframes holidayPop{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.15);opacity:1}100%{transform:scale(1.6) translateY(-24px);opacity:0}}';
+    document.head.appendChild(css);
+
+    var layer = document.createElement('div');
+    layer.className = 'holiday-layer' + (isCny ? ' is-cny' : '');
+    layer.setAttribute('aria-hidden', 'true');
+    var banner = document.createElement('div');
+    banner.className = 'holiday-banner';
+    function updateBanner() {
+      var en = document.documentElement.getAttribute('data-lang') === 'en';
+      banner.textContent = isCny
+        ? (en ? '🧧 Happy Lunar New Year ' + year + '!' : '🧧 恭祝大家 ' + year + ' 新春顺遂，阖家安康！')
+        : (en ? '🎄 Merry Christmas & Happy New Year!' : '🎄 圣诞快乐 · 元旦安康！');
+    }
+    updateBanner();
+    layer.appendChild(banner);
+    if (!reduce && isXmasNY) {
+      var flakes = window.innerWidth < 768 ? 6 : 12;
+      for (var i = 0; i < flakes; i++) {
+        var f = document.createElement('span');
+        f.className = 'holiday-snowflake';
+        f.textContent = '❄';
+        f.style.left = Math.random() * 100 + '%';
+        f.style.fontSize = (10 + Math.random() * 12) + 'px';
+        f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+        f.style.animationDuration = (11 + Math.random() * 14) + 's';
+        f.style.animationDelay = (-Math.random() * 18) + 's';
+        layer.appendChild(f);
+      }
+    }
+    document.body.appendChild(layer);
+    if (isCny && !reduce) {
+      function burst() {
+        for (var j = 0; j < 3; j++) {
+          var fw = document.createElement('span');
+          fw.className = 'holiday-fw';
+          fw.textContent = j % 2 ? '🎆' : '✨';
+          fw.style.left = (8 + Math.random() * 84) + '%';
+          fw.style.top = (12 + Math.random() * 48) + '%';
+          fw.style.fontSize = (24 + Math.random() * 24) + 'px';
+          fw.style.animationDelay = (j * 0.18) + 's';
+          layer.appendChild(fw);
+          setTimeout(function(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }, 2400, fw);
+        }
+      }
+      setTimeout(burst, 700);
+      setInterval(burst, 4200);
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(updateBanner).observe(document.documentElement, { attributes:true, attributeFilter:['data-lang'] });
+    }
+  })();
+  </script>
+</body>
+</html>
