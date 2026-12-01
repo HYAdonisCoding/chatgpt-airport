@@ -1,4 +1,4 @@
-# Mirror this repo's content into HYAdonisCoding/chatgpt-airport (branch: master).
+# Mirror this repo's commits into HYAdonisCoding/chatgpt-airport (branch: master).
 # Requires repository secret MIRROR_TOKEN: a PAT with write access to the target repo.
 name: Mirror to chatgpt-airport
 
@@ -18,51 +18,15 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
         with:
-          path: source
-          persist-credentials: false
+          fetch-depth: 0
 
-      - name: Verify mirror token
-        id: token
+      - name: Push commits to mirror repo
         env:
           MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
         run: |
           if [ -z "$MIRROR_TOKEN" ]; then
             echo "::warning::MIRROR_TOKEN is missing. Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-
-      - name: Checkout mirror repo
-        if: steps.token.outputs.skip == 'false'
-        uses: actions/checkout@v4
-        with:
-          repository: HYAdonisCoding/chatgpt-airport
-          ref: master
-          token: ${{ secrets.MIRROR_TOKEN }}
-          path: target
-          fetch-depth: 1
-
-      # Full replace: files that only exist in the target repo are removed.
-      # .github/ is excluded so the target keeps its own Pages workflow.
-      - name: Replace mirror content
-        if: steps.token.outputs.skip == 'false'
-        run: |
-          rsync -a --delete \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='.workbuddy/' \
-            --exclude='.DS_Store' \
-            source/ target/
-          cd target
-          git config user.name "mirror-bot"
-          git config user.email "mirror-bot@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Mirror already matches ${GITHUB_SHA}; nothing to push."
-          else
-            SHORT_SHA="${GITHUB_SHA:0:7}"
-            git commit -m "chore: sync site content (${SHORT_SHA}, $(date -u +%Y-%m-%d))"
-            git push origin master
-            echo "Pushed ${GITHUB_SHA} to master."
-          fi
+          git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/HYAdonisCoding/chatgpt-airport.git"
+          git push mirror --force HEAD:refs/heads/master
