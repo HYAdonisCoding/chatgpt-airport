@@ -1,0 +1,67 @@
+# Mirror this repo's content into HYAdonisCoding/chatgpt-airport (branch: master).
+# Requires repository secret MIRROR_TOKEN: a PAT with write access to the target repo.
+name: Mirror to chatgpt-airport
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-chatgpt-airport
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+
+      - name: Verify mirror token
+        id: token
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then
+            echo "::warning::MIRROR_TOKEN is missing. Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout mirror repo
+        if: steps.token.outputs.skip == 'false'
+        uses: actions/checkout@v4
+        with:
+          repository: HYAdonisCoding/chatgpt-airport
+          ref: master
+          token: ${{ secrets.MIRROR_TOKEN }}
+          path: target
+          fetch-depth: 1
+
+      # Full replace: files that only exist in the target repo are removed.
+      # .github/ is excluded so the target keeps its own Pages workflow.
+      - name: Replace mirror content
+        if: steps.token.outputs.skip == 'false'
+        run: |
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.workbuddy/' \
+            --exclude='.DS_Store' \
+            source/ target/
+          cd target
+          git config user.name "mirror-bot"
+          git config user.email "mirror-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Mirror already matches ${GITHUB_SHA}; nothing to push."
+          else
+            git commit -m "Mirror eason-yanyun/airport@${GITHUB_SHA}"
+            git push origin master
+            echo "Pushed ${GITHUB_SHA} to master."
+          fi
