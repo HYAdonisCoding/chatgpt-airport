@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>机场推荐 — 精选优质网络加速服务</title>
-  <meta name="description" content="从线路质量、性价比与长期稳定性三个维度，实测筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。">
+  <meta name="description" content="从线路质量、性价比与长期稳定性三个维度，整理筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="icon" sizes="any" href="favicon.png">
   <script src="site-config.js"></script>
@@ -782,6 +782,20 @@
     .recommend-title span { color: var(--accent); transition: color 0.5s ease; }
     .recommend-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; }
 
+    /* ========== Disclaimer ========== */
+    .disclaimer {
+      margin: 48px 0 4px; padding: 18px 22px;
+      border: 1px solid var(--border-card); border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md); background: var(--bg-card);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .disclaimer-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.84rem; font-weight: 700; color: var(--accent); margin-bottom: 8px;
+    }
+    .disclaimer p { color: var(--text-secondary); font-size: clamp(0.76rem, 2vw, 0.82rem); line-height: 1.8; margin: 0; }
+    .disclaimer strong { color: var(--text-primary); font-weight: 600; }
+
     /* ========== Footer ========== */
     .footer { border-top: 1px solid var(--border-subtle); transition: border-color var(--transition-base); }
     .footer-inner { max-width: 1200px; margin: 0 auto; padding: 20px 24px; text-align: center; }
@@ -958,7 +972,7 @@
       </div>
       <div class="hero-badge" style="position:relative;z-index:1;">
         <span class="hero-badge-dot"></span>
-        <span data-i18n="heroBadge">持续更新 · 真实实测</span>
+        <span data-i18n="heroBadge">持续更新 · 精选整理</span>
       </div>
       <h1 class="hero-title" style="position:relative;z-index:1;">
         <span data-i18n="heroTitle1">精选</span><span class="accent" data-i18n="heroTitle2">优质机场</span><span data-i18n="heroTitle3">服务</span>
@@ -1023,9 +1037,15 @@
     <!-- Recommendation -->
     <div class="section-header reveal">
       <div class="section-label" data-i18n="sectionLabelGuide">Buying Guide</div>
-      <div class="section-title" data-i18n="sectionTitleGuide">选购建议</div>
+      <div class="section-title" data-i18n="sectionTitleGuide">选购参考</div>
     </div>
     <div class="recommend" id="recommend-container"></div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer" id="disclaimer" role="note" aria-label="免责声明 / Disclaimer">
+      <div class="disclaimer-title"><span aria-hidden="true">⚠️</span><span data-i18n="disclaimerTitle">免责声明</span></div>
+      <p data-i18n-html="disclaimerText"></p>
+    </div>
   </div>
 
   <!-- Footer -->
@@ -1041,18 +1061,18 @@
     // ================================================================
     var I18N = {
       zh: {
-        navLogo: '机场推荐', heroBadge: '持续更新 · 真实实测',
+        navLogo: '机场推荐', heroBadge: '持续更新 · 精选整理',
         heroTitle1: '精选', heroTitle2: '优质机场', heroTitle3: '服务',
         heroSubtitle: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度筛选主流机场，兼顾稳定专线与低价直连，为开发者与重度用户提供可靠参考。',
-        heroSubtitleStd: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度，实测筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。',
+        heroSubtitleStd: '从<strong>线路质量、性价比与长期稳定性</strong>三个维度，整理筛选主流机场，专注专线/中转节点，为开发者与重度用户提供可靠参考。',
         statLabel1: '精选服务商', statLabel2: '最低月费', statLabel3: '支持协议',
         heroGuide: '教程 · 新手必看',
-        notice: '🎯 名单同时收录<strong>专线 / 中转</strong>与<strong>低价直连</strong>两类：前者稳定支持 <strong>ChatGPT、Gemini、Claude</strong> 等主流 AI 工具；后者价格极低、晚高峰波动较大，适合大流量与备用。套餐与规则以机场官网为准。',
-        noticeStd: '🎯 以下名单重点收录<strong>专线 / 中转</strong>节点，稳定支持 <strong>ChatGPT、Gemini、Claude、Midjourney</strong> 等主流 AI 工具，并兼顾 Google 服务与 Netflix 等流媒体的高速访问。',
+        notice: '🎯 名单同时收录<strong>专线 / 中转</strong>与<strong>低价直连</strong>两类：前者稳定支持 <strong>ChatGPT、Gemini</strong> 等主流 AI 工具；后者价格极低、晚高峰波动较大，适合大流量与备用。套餐与规则以机场官网为准。',
+        noticeStd: '🎯 以下名单重点收录<strong>专线 / 中转</strong>节点，稳定支持 <strong>ChatGPT、Gemini、Midjourney</strong> 等主流 AI 工具，并兼顾 Google 服务与 Netflix 等流媒体的高速访问。',
         sectionLabelServices: 'Service Directory', sectionTitleServices: '服务商一览',
         sectionLabelCompare: 'Quick Compare', sectionTitleCompare: '快速对比',
         sectionLabelFAQ: 'FAQ', sectionTitleFAQ: '常见问题',
-        sectionLabelGuide: 'Buying Guide', sectionTitleGuide: '选购建议',
+        sectionLabelGuide: 'Buying Guide', sectionTitleGuide: '选购参考',
         filterLabel: '协议', filterAll: '全部',
         sortDefault: '默认排序', sortPriceAsc: '价格 ↑', sortPriceDesc: '价格 ↓', sortRatingDesc: '评分 ↓',
         filterReset: '重置', filterCount: '共 <em>{count}</em> 个服务商',
@@ -1080,21 +1100,23 @@
         recommendDesc2: '推荐 <strong>Forest 机场</strong>，金融级跨境专线，起步即送 200G 充裕流量。特殊时期或晚高峰表现坚挺，适合对连接可靠性有刚性需求的进阶用户。',
         recommendIcon3: '💸', recommendTitle3: '低价备用 / 大流量',
         recommendDesc3: '推荐 <strong>良心云</strong>与<strong>一分机场</strong>，两家入门均为 ￥2/月起，直连线路、走 AWS 与甲骨文等云厂商落地。适合下载量大、预算极低或需要备线的用户；晚高峰波动明显，建议月付试几天再决定。',
+        disclaimerTitle: '免责声明',
+        disclaimerText: '本站仅整理公开信息、提供个人使用参考，<strong>不构成任何法律、购买或技术建议</strong>，与所列服务商亦无隶属、代理或合作关系。请自行判断并<strong>遵守所在国家或地区的法律法规</strong>；因使用本站内容、教程、第三方链接、订阅或客户端而引发的任何法律责任、纠纷、账号及财产损失，<strong>均由使用者自行承担，与本站及作者无关</strong>。',
         footerText: '© 2026 Eason 版权所有 · ✈ 机场推荐', footerUpdate: '更新于 2026-11-28'
       },
       en: {
-        navLogo: 'Proxy Picks', heroBadge: 'Curated & Tested',
+        navLogo: 'Proxy Picks', heroBadge: 'Curated & Updated',
         heroTitle1: 'Curated ', heroTitle2: 'Premium Airport ', heroTitle3: 'Services',
         heroSubtitle: 'Hand-picked providers evaluated on <strong>line quality, value, and long-term reliability</strong>. Covering both dedicated relays and budget direct-connect nodes for developers and power users.',
         heroSubtitleStd: 'Hand-picked providers evaluated on <strong>line quality, value, and long-term reliability</strong>. Focused on relay/dedicated nodes for developers and power users.',
         statLabel1: 'Providers', statLabel2: 'Lowest /mo', statLabel3: 'Protocols',
         heroGuide: 'Guide · Start Here',
-        notice: '🎯 This list covers both <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Claude</strong>, and <strong>budget direct-connect</strong> options for heavy traffic and backup. Direct lines may fluctuate at peak hours. Check each provider\'s site for current plans.',
-        noticeStd: '🎯 This list features <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Claude, Midjourney</strong>, plus high-speed access to Google services and Netflix.',
+        notice: '🎯 This list covers both <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini</strong>, and <strong>budget direct-connect</strong> options for heavy traffic and backup. Direct lines may fluctuate at peak hours. Check each provider\'s site for current plans.',
+        noticeStd: '🎯 This list features <strong>relay / dedicated</strong> nodes with stable support for <strong>ChatGPT, Gemini, Midjourney</strong>, plus high-speed access to Google services and Netflix.',
         sectionLabelServices: 'Service Directory', sectionTitleServices: 'All Providers',
         sectionLabelCompare: 'Quick Compare', sectionTitleCompare: 'Comparison',
         sectionLabelFAQ: 'FAQ', sectionTitleFAQ: 'Frequently Asked',
-        sectionLabelGuide: 'Buying Guide', sectionTitleGuide: 'Recommendations',
+        sectionLabelGuide: 'Buying Guide', sectionTitleGuide: 'Buying Notes',
         filterLabel: 'Protocol', filterAll: 'All',
         sortDefault: 'Default', sortPriceAsc: 'Price ↑', sortPriceDesc: 'Price ↓', sortRatingDesc: 'Rating ↓',
         filterReset: 'Reset', filterCount: '<em>{count}</em> providers',
@@ -1122,6 +1144,8 @@
         recommendDesc2: 'We recommend <strong>Forest</strong> — financial-grade cross-border dedicated lines with a generous 200 GB starting quota. Holds firm during peak hours and special periods. Suited for advanced users with hard reliability requirements.',
         recommendIcon3: '💸', recommendTitle3: 'Budget / Backup',
         recommendDesc3: '<strong>Liangxin Cloud</strong> and <strong>YFJC</strong> both start at ¥2/month with direct-connect lines landing on AWS/Oracle clouds. Great for heavy downloads, tight budgets, or a backup line. Expect peak-hour fluctuations — try a monthly plan first.',
+        disclaimerTitle: 'Disclaimer',
+        disclaimerText: 'This site only organizes publicly available information for personal reference. It <strong>is not legal, purchasing or technical advice</strong>, and is not affiliated with, endorsed by, or acting as an agent for any listed provider. You are responsible for <strong>complying with the laws of your country or region</strong>. Any legal liability, disputes, account problems or losses arising from the content of this site, its guides, third-party links, subscriptions or clients <strong>are borne solely by you; the site and its author assume no responsibility</strong>.',
         footerText: '© 2026 Eason · ✈ Proxy Picks', footerUpdate: 'Updated 2026-11-28'
       }
     };

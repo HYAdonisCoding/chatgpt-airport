@@ -78,6 +78,11 @@
     .notice p { color:var(--text-secondary); font-size:0.88rem; line-height:1.8; margin:0; }
     .notice strong { color:var(--accent); font-weight:600; }
 
+    .disclaimer { margin:44px 0 4px; padding:18px 22px; border:1px solid var(--border-card); border-left:3px solid var(--accent); border-radius:var(--radius-md); background:var(--bg-card); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    .disclaimer-title { display:flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:700; color:var(--accent); margin-bottom:8px; }
+    .disclaimer p { color:var(--text-secondary); font-size:clamp(0.76rem,2vw,0.82rem); line-height:1.8; margin:0; }
+    .disclaimer strong { color:var(--text-primary); font-weight:600; }
+
     .section-header { text-align:center; margin:52px 0 24px; }
     .section-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-secondary); margin-bottom:8px; }
     .section-title { font-size:1.6rem; font-weight:800; letter-spacing:-0.02em; }
@@ -238,6 +243,12 @@
     <div class="faq reveal" id="faq-body"></div>
 
     <div class="back-home"><a href="index.html" target="_blank" rel="noopener">✈ <span data-i18n="backHome">返回机场列表</span> ↗</a></div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer" id="disclaimer" role="note" aria-label="免责声明 / Disclaimer">
+      <div class="disclaimer-title"><span aria-hidden="true">⚠️</span><span data-i18n="disclaimerTitle">免责声明</span></div>
+      <p data-i18n-html="disclaimerText"></p>
+    </div>
   </div>
 
   <button class="back-top" id="back-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
@@ -312,6 +323,8 @@
           ['付款方式没有「无」怎么办？','<p>确认是在 App Store 内的激活流程、地区为美国、注册 IP 没乱跳；换时间或先填免税州地址再试。网页端反复提交通常没用。</p>'],
           ['机场跑路了怎么办？','<p>只买最短周期，另备一家不同机场；订阅链接不要外泄，泄露及时重置。任何机场都有运营风险，本站信息不构成担保。</p>']
         ],
+        disclaimerTitle:'免责声明',
+        disclaimerText:'本站仅整理公开信息、提供个人使用参考，<strong>不构成任何法律、购买或技术建议</strong>，与所列服务商亦无隶属、代理或合作关系。请自行判断并<strong>遵守所在国家或地区的法律法规</strong>；因使用本站内容、教程、第三方链接、订阅或客户端而引发的任何法律责任、纠纷、账号及财产损失，<strong>均由使用者自行承担，与本站及作者无关</strong>。',
         footerText:'© 2026 Eason 版权所有 · ✈ 机场推荐', footerUpdate:'教程更新于 2026-11-28'
       },
       en: {
@@ -380,6 +393,8 @@
           ['No “None” payment option?','<p>Confirm you are in the App Store activation flow, the region is the US, and your IP is stable; try later or fill in the tax-free address first. Repeated web submissions usually do not help.</p>'],
           ['What if the provider shuts down?','<p>Buy the shortest plan, keep a second provider as backup, and reset your subscription URL if it leaks. All proxy services carry operational risk; this site is not a guarantee.</p>']
         ],
+        disclaimerTitle:'Disclaimer',
+        disclaimerText:'This site only organizes publicly available information for personal reference. It <strong>is not legal, purchasing or technical advice</strong>, and is not affiliated with, endorsed by, or acting as an agent for any listed provider. You are responsible for <strong>complying with the laws of your country or region</strong>. Any legal liability, disputes, account problems or losses arising from the content of this site, its guides, third-party links, subscriptions or clients <strong>are borne solely by you; the site and its author assume no responsibility</strong>.',
         footerText:'© 2026 Eason · ✈ Proxy Picks', footerUpdate:'Guide updated 2026-11-28'
       }
     };
