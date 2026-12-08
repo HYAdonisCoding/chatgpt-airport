@@ -19,6 +19,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Don't persist GITHUB_TOKEN as an http extraheader: it would override
+          # the PAT in the mirror URL and push as github-actions[bot] (403).
+          persist-credentials: false
 
       - name: Push commits to mirror repo
         env:
@@ -28,5 +31,7 @@ jobs:
             echo "::warning::MIRROR_TOKEN is missing. Add it under Settings > Secrets and variables > Actions, then re-run this workflow."
             exit 0
           fi
+          # Belt and braces: drop any inherited auth header before pushing.
+          git config --unset-all http.https://github.com/.extraheader || true
           git remote add mirror "https://x-access-token:${MIRROR_TOKEN}@github.com/HYAdonisCoding/chatgpt-airport.git"
           git push mirror --force HEAD:refs/heads/master
