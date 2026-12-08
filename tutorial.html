@@ -272,10 +272,10 @@
         toc1:'① 懂原理', toc2:'② 五步上手', toc3:'③ 客户端', toc4:'④ 美区 Apple ID 🔥', toc5:'⑤ 套餐与排错', toc6:'⑥ FAQ',
         noteModes:'<strong>模式怎么选：</strong>日常永远用<strong>「规则 / Rule」</strong>——国内网站直连、国外走代理；「全局 / Global」只在排查冷门网站打不开时临时用；「直连 / Direct」等于没开代理。<strong>自动选择 / 故障转移</strong>不是独立开关：要在「手动选择」分组里点它们才生效。',
         basics:[
-          {emoji:'💸',kicker:'DIRECT',title:'直连机场',body:'<p>你的设备直接连海外服务器。价格最低、节点多，但数据要经过国际出口，<strong>晚高峰容易拥堵、丢包</strong>，IP 纯净度一般。</p><p>适合：预算极低、大流量下载、备用。本站的良心云、一分机场都属于这一类。</p>'},
+          {emoji:'💸',kicker:'DIRECT',title:'直连机场',body:'<p>你的设备直接连海外服务器。价格最低、节点多，但数据要经过国际出口，<strong>晚高峰容易拥堵、丢包</strong>，IP 纯净度一般。</p><p>适合：预算极低、大流量下载、备用；不适合对稳定性要求高的场景。</p>'},
           {emoji:'🚚',kicker:'RELAY',title:'中转机场',body:'<p>先把数据发到国内入口，再由入口转发到海外。能改善回程线路，也能隐藏后端 IP，<strong>性价比最高</strong>。</p><p>适合：绝大多数日常用户。Bigme、Riolu 等属于这一类。</p>'},
           {emoji:'🛡️',kicker:'IPLC / IEPL',title:'专线机场',body:'<p>国内入口到海外出口走物理专线，不经公网拥堵。<strong>晚高峰和特殊时期最稳</strong>，但价格明显更高。</p><p>适合：跨境办公、对稳定性有硬要求的用户。</p>'},
-          {emoji:'🧭',kicker:'PROTOCOL',title:'协议看一眼',body:'<p>常见 <strong>VLESS / Trojan / SS / Hysteria2</strong>；良心云用 VLESS Reality + Hysteria2，一分机场用 VLESS + Hysteria2。</p><p>买之前确认客户端支持对应协议，旧客户端多半导不进来。</p>'}
+          {emoji:'🧭',kicker:'PROTOCOL',title:'协议看一眼',body:'<p>常见 <strong>VLESS / Trojan / SS / Hysteria2</strong>，各家支持情况不同。</p><p>买之前确认客户端支持对应协议，旧客户端多半导不进来。</p>'}
         ],
         steps:[
           {n:'STEP 01',title:'注册机场账号',body:'<p>进官网点「注册」，填账号密码。<strong>部分机场邮箱不需要验证，也不提供找回</strong>——账号密码一定记牢，别用会忘的随机串。</p><p>官网打不开时，换浏览器或稍后再试；已有代理的话切一个节点再访问。</p>',tip:'<b>提醒：</b>先月付试几天，满意再考虑长期套餐；机场运营有风险。'},
@@ -342,10 +342,10 @@
         toc1:'① Basics', toc2:'② Five steps', toc3:'③ Clients', toc4:'④ US Apple ID 🔥', toc5:'⑤ Plans & fixes', toc6:'⑥ FAQ',
         noteModes:'<strong>Which mode?</strong> Use <strong>Rule</strong> mode day to day — domestic sites go direct, foreign sites use the proxy. Use <strong>Global</strong> only to troubleshoot a rare site that will not open; <strong>Direct</strong> means the proxy is effectively off. <strong>Auto Select / Fallback</strong> are not standalone switches: pick them inside the “Manual Select” group to activate them.',
         basics:[
-          {emoji:'💸',kicker:'DIRECT',title:'Direct-connect',body:'<p>Your device connects straight to an overseas server. Cheapest and plenty of nodes, but traffic crosses the international gateway — <strong>peak hours mean congestion and packet loss</strong>, and IP reputation is average.</p><p>Good for: tight budgets, heavy downloads, backup. Liangxin Cloud and YFJC are in this category.</p>'},
+          {emoji:'💸',kicker:'DIRECT',title:'Direct-connect',body:'<p>Your device connects straight to an overseas server. Cheapest and plenty of nodes, but traffic crosses the international gateway — <strong>peak hours mean congestion and packet loss</strong>, and IP reputation is average.</p><p>Good for: tight budgets, heavy downloads, backup — not for use cases that need stability.</p>'},
           {emoji:'🚚',kicker:'RELAY',title:'Relay / Transit',body:'<p>Data first goes to a domestic entry server, then gets forwarded overseas. Improves the return path and hides backend IPs — <strong>the best value for most users</strong>.</p><p>Good for: everyday use. Bigme and Riolu are in this category.</p>'},
           {emoji:'🛡️',kicker:'IPLC / IEPL',title:'Dedicated line',body:'<p>The domestic entry and overseas exit are linked by a physical private line, bypassing public congestion. <strong>Most stable during peak hours</strong>, at a higher price.</p><p>Good for: cross-border work and hard reliability requirements.</p>'},
-          {emoji:'🧭',kicker:'PROTOCOL',title:'Check the protocol',body:'<p>Common ones: <strong>VLESS / Trojan / SS / Hysteria2</strong>. Liangxin Cloud uses VLESS Reality + Hysteria2; YFJC uses VLESS + Hysteria2.</p><p>Make sure your client supports them — outdated clients often fail to import.</p>'}
+          {emoji:'🧭',kicker:'PROTOCOL',title:'Check the protocol',body:'<p>Common ones: <strong>VLESS / Trojan / SS / Hysteria2</strong>; support varies by provider.</p><p>Make sure your client supports them — outdated clients often fail to import.</p>'}
         ],
         steps:[
           {n:'STEP 01',title:'Sign up',body:'<p>Open the provider site → Register → pick a username and password. <strong>Some providers do not verify email or offer password recovery</strong> — write your credentials down.</p><p>If the site will not load, try another browser, wait a bit, or switch nodes if you already have a proxy.</p>',tip:'<b>Tip:</b> Pay monthly first. Proxy services carry operational risk.'},
